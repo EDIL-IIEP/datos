@@ -178,6 +178,8 @@ th{font-weight:700;color:var(--ink2);font-size:13px}
 .hero .cta a{min-height:44px;display:inline-flex;align-items:center;padding:10px 18px;border-radius:99px;font-weight:700;text-decoration:none}
 .hero .cta a:first-child{background:#fff;color:#9b2f2e}
 .hero .cta a:last-child{color:#fff;box-shadow:inset 0 0 0 2px #ffffffaa}
+.hero .cta a:only-child{background:#fff;color:#9b2f2e;box-shadow:none}
+body[data-informe=formal] .hero .cta a:only-child{color:#27587a}
 .pills{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(6px,1vw,10px) clamp(6px,.9vw,9px)}
 .pills i{display:block;height:clamp(12px,1.9vw,20px);border-radius:99px;background:#ffffff38;transform-origin:left center}
 .pills i.f{background:#fff}
@@ -399,3 +401,25 @@ body[data-informe=formal] .hero h1{font-size:clamp(28px,3.8vw,44px)}
 .rcard .viz.p20{grid-template-columns:repeat(20,1fr);gap:4px}
 .rcard .viz.p20 i{height:9px}
 @media(max-width:480px){.brand b{display:none}.reports{gap:4px}.reports a{padding:5px 8px;font-size:12.5px;gap:5px}.reports a::before{width:10px}}
+
+/* ---------- créditos, flecha de la portada y logos institucionales ---------- */
+.hero{position:relative}
+.hero .credits{display:flex;flex-direction:column;gap:3px;margin:22px 0 0;font-size:14px;line-height:1.4;color:var(--onfield2);max-width:64ch}
+.hero .credits b{font-weight:700;color:var(--onfield)}
+.scrollcue{position:absolute;z-index:2;bottom:-22px;right:max(4vw,16px);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #0000001f;animation:cue 1.6s ease-in-out 1s 3}
+@media(min-width:1240px){.scrollcue{right:calc((100vw - var(--max)) / 2 + max(4vw,16px))}}
+.scrollcue svg{width:22px;height:22px}
+.scrollcue:hover{background:var(--bg2)}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.scrollcue{animation:none}}
+footer img.inst{display:block;margin-top:14px;width:143px;height:auto;padding:6px 8px;background:#fff;border-radius:8px;box-sizing:content-box}
+
+/* ---------- matriz de transiciones ---------- */
+.heat.trm{max-width:980px}
+.heat.trm .c{cursor:pointer}
+.heat.trm .c.diag{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.heat.trm .r{cursor:pointer;border-radius:6px;padding-left:6px}
+.heat.trm .r.on{font-weight:800}
+.heat.trm .h.corner{text-align:left;font-weight:600;font-size:12px}
+@media(max-width:600px){.heat.trm{gap:2px}.heat.trm .c{font-size:12px;min-height:42px}.heat.trm .h{font-size:10.5px;hyphens:auto}.heat.trm .r{font-size:11.5px;padding-left:2px}}
+@media(min-width:900px) and (max-width:1400px){body[data-informe=informalidad] nav.sec .wrap{gap:0}body[data-informe=informalidad] nav.sec a{padding-inline:8px;font-size:14.5px;gap:5px}}

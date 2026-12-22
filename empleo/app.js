@@ -665,7 +665,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => rout
 new MutationObserver(() => route()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 window.addEventListener("hashchange", route);
 document.addEventListener("scroll", hideTip, { passive: true });
-$("#m-csv").addEventListener("click", async e => { if (!DL) return; e.preventDefault(); saveBlob("empleo.csv", await (await fetch("data/empleo.csv")).blob()); });
+$("#m-csv")?.addEventListener("click", async e => { if (!DL) return; e.preventDefault(); saveBlob("empleo.csv", await (await fetch("data/empleo.csv")).blob()); });
 
 /* ============================ CARGA ============================ */
 const parse = t => d3.dsvFormat(";").parse(t.replace(/^\uFEFF/, ""));
@@ -689,3 +689,6 @@ Promise.all([d3.text("data/empleo.csv"), d3.text("data/aglomerados.csv").catch((
   document.querySelector("main").insertAdjacentHTML("afterbegin", `<div class="wrap loading">No se pudieron cargar los datos (${esc(err.message)}). Si abriste el archivo directamente desde la computadora, usá un servidor local o la versión publicada.</div>`);
 });
 }
+
+/* Flecha de la portada: baja a la sección siguiente */
+document.querySelectorAll(".scrollcue").forEach(b => b.addEventListener("click", () => b.closest(".hero")?.nextElementSibling?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })));

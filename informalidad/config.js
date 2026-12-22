@@ -16,7 +16,7 @@ window.EDIL_CONFIG = {
     grupos:  { actual: "2026T2", anterior: "2025T2" }    // cortes por grupo, aglomerados y pobreza
   },
 
-  // Cortes de la sección "Explorar por grupo", en el orden del menú.
+  // Cortes de la sección "Informalidad por grupo", en el orden del menú.
   // "orden": orden natural de las categorías. "cortos": nombres abreviados (opcional).
   // "referencia": qué tasa se dibuja como línea de referencia.
   dimensiones: [
@@ -76,5 +76,21 @@ window.EDIL_CONFIG = {
   brecha_ejemplo: "Por cada $100.000 que gana un asalariado formal, uno informal con las mismas características gana alrededor de ${informal}.",
 
   // Huecos de la serie larga de asalariados
-  nota_serie: "Sin datos en 3T 2007 y entre 3T 2015 y 1T 2016."
+  nota_serie: "Sin datos en 3T 2007 y entre 3T 2015 y 1T 2016.",
+
+  // Transiciones laborales (sección "Transiciones"). Los datos se cargan a mano en
+  // data/transiciones.csv. "id" tiene que coincidir con los nombres de las columnas y
+  // de la columna "origen" de ese archivo. El orden de esta lista es el de la matriz.
+  transiciones: {
+    estados: [
+      { id: "Asal_formal",    nombre: "Asalariado formal",      corto: "Asal. formal",    eran: "asalariadas formales",    hacia: "a un empleo asalariado formal" },
+      { id: "Asal_informal",  nombre: "Asalariado informal",    corto: "Asal. informal",  eran: "asalariadas informales",  hacia: "a un empleo asalariado informal" },
+      { id: "Indep_formal",   nombre: "Independiente formal",   corto: "Indep. formal",   eran: "independientes formales",  hacia: "a trabajar como independientes formales" },
+      { id: "Indep_informal", nombre: "Independiente informal", corto: "Indep. informal", eran: "independientes informales", hacia: "a trabajar como independientes informales" },
+      { id: "Desocupado",     nombre: "Desocupado",             corto: "Desocup.",        eran: "desocupadas",              hacia: "a la desocupación" },
+      { id: "Inactivo",       nombre: "Inactivo",               corto: "Inactivo",        eran: "inactivas",                hacia: "a la inactividad" }
+    ],
+    origen_inicial: "Asal_informal",   // situación que se muestra al entrar
+    nota: ""   // aclaración sobre la muestra (por ejemplo, el rango de edad); se muestra debajo de los gráficos
+  }
 };

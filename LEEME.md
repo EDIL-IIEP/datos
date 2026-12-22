@@ -71,7 +71,7 @@ Si algo se publicó mal, en GitHub Desktop, pestaña *History*, clic derecho sob
 
 ## Datos manuales: qué cargar cada trimestre
 
-Cada tablero tiene un `datos_manuales.csv` con lo que **no** sale de los microdatos. Al lado hay una `plantilla_datos_manuales.csv` con las filas necesarias para un trimestre: copiar esas filas al final de `datos_manuales.csv`, reemplazar `AAAAT#` por el trimestre (por ejemplo `2026T4`) y completar `valor` (punto decimal; porcentajes como `45.9`, personas sin puntos de miles). Si un valor queda vacío, el control no deja guardar la base.
+Cada tablero tiene un `datos_manuales.csv` con lo que **no** sale de los microdatos. Al lado hay una `plantilla_datos_manuales.csv` con las filas necesarias para un trimestre: copiar esas filas al final de `datos_manuales.csv`, reemplazar `AAAAT#` por el trimestre, con la letra T escrita (por ejemplo `2026T4`, **no** `20264` ni `20264#`) y completar `valor` (punto decimal; porcentajes como `45.9`, personas sin puntos de miles). Si un valor queda vacío, el control no deja guardar la base.
 
 **Empleo** (`herramientas/empleo/datos/`), cuando sale el informe de mercado de trabajo del INDEC: 4 filas, las tasas de la población total (actividad, empleo, desocupación y subocupación). Cuando después llegan los microdatos, Stata calcula lo mismo; las filas manuales se pueden dejar (mandan ellas) o borrar.
 
@@ -86,6 +86,10 @@ Cada tablero tiene un `datos_manuales.csv` con lo que **no** sale de los microda
 | América Latina | `incidencia` por `pais` (10 países). Solo cuando hay datos nuevos; si un país tiene un dato más viejo, aclararlo en `nota` (por ejemplo "Dato de 4T 2025") | Mapa de América Latina |
 
 Las filas de `composicion_empleo` y `tasa_empleo` que tenía la base original hoy no las usa el tablero: no hace falta seguir cargándolas.
+
+Copiar las filas tal cual están en la plantilla: mismas mayúsculas (`Total`, no `TOTAL`), indicadores sin tilde (`desocupacion`, no `desocupación`) y la columna `subgrupo` vacía (los dos `;;` seguidos).
+
+**Transiciones laborales** (`informalidad/data/transiciones.csv`): este archivo lo lee la página directamente, sin pasar por Stata ni R. Ver "Transiciones laborales" en la sección de informalidad.
 
 ## Estructura
 
@@ -283,6 +287,7 @@ informalidad/index.html              páginas y textos fijos
 informalidad/config.js               lo que se edita cada trimestre (períodos, PDF, nombres de categorías)
 informalidad/app.js                  lógica y gráficos (no hace falta tocarlo)
 informalidad/data/informalidad.csv   TODOS los datos del tablero
+informalidad/data/transiciones.csv   matriz de transiciones laborales (se carga a mano)
 informalidad/data/aglomerados.csv    región y coordenadas de cada aglomerado (no cambia)
 informalidad/data/argentina.json     contorno del mapa de aglomerados (no cambia)
 informalidad/data/america_latina.json  contorno de América Latina (no cambia)
@@ -307,6 +312,23 @@ herramientas/informalidad/
 2. **Datos manuales.** En `datos/datos_manuales.csv`, agregar las filas nuevas de lo que no sale de los microdatos del trimestre: la serie trimestral de categoría ocupacional (incidencia, informales, ocupados, composición), los datos del último trimestre publicado por INDEC (incidencia por categoría, composición del empleo, variación de informales, tasa de empleo), la brecha salarial y la comparación con América Latina. Si un dato está en las dos bases, **manda el manual** (R avisa cuáles se superponen y si alguno difiere más que por redondeo).
 3. **R.** En `R/00_config.R`, cambiar `carpeta_informe`. Abrir `R/correr_todo.R` en RStudio y correrlo entero. Si algo no cuadra (categorías con otro nombre, composiciones que no suman 100, datos ILUSTRATIVO, trimestres incompletos), se detiene y lista todos los problemas sin tocar la base de la página. Si está todo bien, guarda la base de la página y deja los gráficos y el cuadro en `salidas_R/` dentro de la carpeta del informe.
 4. **Página.** En `informalidad/config.js`, actualizar `informe.edicion`, `informe.pdf` y los `periodos`. Subir los cambios a GitHub. El sitio se actualiza solo en uno o dos minutos.
+
+### Transiciones laborales
+
+La sección "Transiciones" lee `informalidad/data/transiciones.csv`, que se edita a mano (no pasa por Stata ni por R). Es la matriz tal como sale del cálculo, con una fila por situación de origen y dos columnas adelante con los trimestres que se comparan:
+
+```
+periodo_inicial;periodo_final;origen;Asal_formal;Asal_informal;Indep_formal;Indep_informal;Inactivo;Desocupado;Total
+2025T2;2026T2;Asal_formal;85.4;5.4;0.6;2.5;3.6;2.6;100.0
+2025T2;2026T2;Asal_informal;12.5;53.2;0.8;13.4;14.0;6.0;100.0
+...
+```
+
+- Cada fila son los porcentajes de **destino** de quienes estaban en `origen` al comienzo; suma 100. La columna `Total` es opcional (la página no la usa).
+- Acepta punto o coma decimal (`85.4` o `85,4`), así se puede pegar la matriz como sale.
+- Los trimestres van con la T: `2025T2`.
+- Para un período nuevo, **agregar** seis filas con los nuevos `periodo_inicial` y `periodo_final` (no hace falta borrar las anteriores). La página muestra el más reciente y, si hay más de uno, aparece un selector de período.
+- Los nombres de los estados (`Asal_formal`, etc.) tienen que coincidir con `transiciones.estados` en `informalidad/config.js`. Ahí también se cambian los nombres que se ven, el orden de la matriz, la situación que se muestra al entrar (`origen_inicial`) y una aclaración sobre la muestra (`nota`, por ejemplo el rango de edad).
 
 ### Formato de la base `informalidad/data/informalidad.csv`
 

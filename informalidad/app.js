@@ -339,7 +339,7 @@ function renderExplorar() {
   const cols = ["Grupo", `Tasa ${per(P.anterior)} (%)`, `Tasa ${per(P.actual)} (%)`, "Cambio (p.p.)", `Peso en la informalidad ${per(P.actual)} (%)`, `Personas informales ${per(P.actual)}`];
   const rows = its.map(d => [d.label, d.prev == null ? "" : nf1.format(d.prev), d.inc == null ? "" : nf1.format(d.inc), d.prev == null ? "" : pp(d.inc - d.prev), d.comp == null ? "" : nf1.format(d.comp), d.pers == null ? "" : nf0.format(d.pers)]);
   table($("#x-table"), cols, rows, [1, 2, 3, 4, 5]);
-  $("#x-csv").onclick = () => download(`informalidad_${dim.id}.csv`, "#x-toast", toCSV(["grupo", "tasa_" + P.anterior, "tasa_" + P.actual, "cambio_pp", "peso_informalidad_" + P.actual, "personas_informales_" + P.actual],
+  if ($("#x-csv")) $("#x-csv").onclick = () => download(`informalidad_${dim.id}.csv`, "#x-toast", toCSV(["grupo", "tasa_" + P.anterior, "tasa_" + P.actual, "cambio_pp", "peso_informalidad_" + P.actual, "personas_informales_" + P.actual],
     its.map(d => [d.label, r2(d.prev), r2(d.inc), d.prev == null ? "" : r2(d.inc - d.prev), r2(d.comp), d.pers ?? ""])));
   $("#x-png").onclick = () => savePng($("#x-capture"), `informalidad_${dim.id}.png`, "#x-toast");
   $("#x-link").onclick = async () => {
@@ -430,7 +430,7 @@ function renderCruces() {
   rowsC.forEach(r => cols.forEach(c => { const v = val(r, c); if (v == null) return; if (!mx || v > mx.v) mx = { r, c, v }; if (!mn || v < mn.v) mn = { r, c, v }; }));
   $("#h-insight").textContent = mx ? `La informalidad más alta del cruce aparece en el grupo «${short(fd, mx.r)}, ${colName(mx.c)}» (${pct(mx.v)}) y la más baja en «${short(fd, mn.r)}, ${colName(mn.c)}» (${pct(mn.v)}).` : "";
   $("#h-note").textContent = [cr.nota, `Fuente: EDIL en base a EPH-INDEC, ${per(PR.actual)}. En celdas con pocos casos, la estimación es menos precisa.`].filter(Boolean).join(" ");
-  $("#h-csv").onclick = () => download(`cruce_${cr.id}.csv`, "#h-toast", toCSV(["fila", "columna", "tasa_" + PR.actual, "informales_" + PR.actual],
+  if ($("#h-csv")) $("#h-csv").onclick = () => download(`cruce_${cr.id}.csv`, "#h-toast", toCSV(["fila", "columna", "tasa_" + PR.actual, "informales_" + PR.actual],
     rowsC.flatMap(r => cols.map(c => [short(fd, r), colName(c), r2(val(r, c)), get("informales", cr.id, r, PR.actual, c) ?? ""]))));
   $("#h-png").onclick = () => savePng($("#h-capture"), `cruce_${cr.id}.png`, "#h-toast");
 }
@@ -476,7 +476,7 @@ function renderSeries() {
   const allK = d3.range(S.from, S.to + 1);
   const trows = allK.map(k => [per(pfrom(k)), ...series.map(s => { const v = s.values.find(d => d.k === k)?.v; return v == null ? "s/d" : nf1.format(v); })]);
   table($("#s-table"), ["Trimestre", ...series.map(s => s.name + " (%)")], trows, series.map((_, i) => i + 1));
-  $("#s-csv").onclick = () => download(`serie_informalidad_${S.ser}.csv`, "#s-toast", toCSV(["periodo", ...series.map(s => "tasa_" + norm(s.name))],
+  if ($("#s-csv")) $("#s-csv").onclick = () => download(`serie_informalidad_${S.ser}.csv`, "#s-toast", toCSV(["periodo", ...series.map(s => "tasa_" + norm(s.name))],
     allK.map(k => [pfrom(k), ...series.map(s => r2(s.values.find(d => d.k === k)?.v))])));
   $("#s-png").onclick = () => savePng($("#s-capture"), `serie_informalidad_${S.ser}.png`, "#s-toast");
 }
@@ -539,7 +539,8 @@ function renderTerritorio() {
     onHover: hover, onClick: k => selectAg(k, false) });
   draws.map = () => drawMap(all);
   draws.map();
-  $("#t-csv").onclick = () => download("informalidad_aglomerados.csv", "#t-toast", toCSV(["aglomerado", "region", "tasa_" + PR.anterior, "tasa_" + PR.actual, "cambio_pp", "ocupados_" + PR.actual, "informales_" + PR.actual],
+  $("#t-png").onclick = () => savePng($("#t-capture"), "informalidad_aglomerados.png", "#t-toast");
+  if ($("#t-csv")) $("#t-csv").onclick = () => download("informalidad_aglomerados.csv", "#t-toast", toCSV(["aglomerado", "region", "tasa_" + PR.anterior, "tasa_" + PR.actual, "cambio_pp", "ocupados_" + PR.actual, "informales_" + PR.actual],
     all.map(d => [d.label, d.region, r2(d.prev), r2(d.cur), r2(d.cur - d.prev), d.ocup, d.pers])));
   const reg = dimById("region");
   rowsChart($("#t-regions"), reg.orden.map(c => ({ key: c, label: short(reg, c), cur: get("incidencia", "region", c, PR.actual), prev: get("incidencia", "region", c, PR.anterior) })),
@@ -621,7 +622,10 @@ function renderIngresos() {
 /* ============================ AMERICA LATINA ============================ */
 let ALGEO = null;
 function renderAL() {
-  const its = D.filter(r => r.indicador === "incidencia" && r.variable === "pais").map(r => ({ key: r.categoria, label: r.categoria, cur: r.valor, sub: r.nota, hl: r.categoria === "Argentina", mute: r.categoria !== "Argentina" }))
+  // Para cada país, el dato más reciente cargado (los países se actualizan en distintos momentos)
+  const ultimo = new Map();
+  D.filter(r => r.indicador === "incidencia" && r.variable === "pais").forEach(r => { const u = ultimo.get(r.categoria); if (!u || r.periodo > u.periodo) ultimo.set(r.categoria, r); });
+  const its = [...ultimo.values()].map(r => ({ key: r.categoria, label: r.categoria, cur: r.valor, sub: r.nota, hl: r.categoria === "Argentina", mute: r.categoria !== "Argentina" }))
     .sort((a, b) => b.cur - a.cur);
   const ar = its.find(d => d.hl);
   if (ar) {
@@ -655,8 +659,107 @@ function renderAL() {
   draws.al();
 }
 
+/* ============================ TRANSICIONES ============================ */
+// Lee data/transiciones.csv (se carga a mano, aparte de la base principal).
+// Formato ancho: periodo_inicial;periodo_final;origen;<un estado por columna>[;Total]
+// Acepta coma o punto decimal.
+let TR = null, TRerr = null;
+const TS = C.transiciones || { estados: [] };
+const TT = { per: null, orig: TS.origen_inicial };
+const stById = id => TS.estados.find(e => e.id === id);
+function cargarTransiciones() {
+  return d3.text("data/transiciones.csv").then(t => {
+    const rows = d3.dsvFormat(";").parse(t.replace(/^\ufeff/, ""));
+    const num = v => v == null || String(v).trim() === "" ? null : +String(v).trim().replace(",", ".");
+    TR = rows.filter(r => r.origen).map(r => ({
+      p0: r.periodo_inicial.trim(), p1: r.periodo_final.trim(), origen: r.origen.trim(),
+      v: Object.fromEntries(TS.estados.map(e => [e.id, num(r[e.id])]))
+    }));
+    const raros = [...new Set(TR.map(r => r.origen).filter(o => !stById(o)))];
+    if (raros.length) console.warn("transiciones.csv: estados de origen que no están en config.js:", raros);
+    TR = TR.filter(r => stById(r.origen));
+  }).catch(e => { TRerr = e; TR = []; });
+}
+function renderTransiciones() {
+  if (!TR) { cargarTransiciones().then(renderTransiciones); return; }
+  if (!TR.length) {
+    $("#tr-insight").textContent = TRerr ? "No se pudieron cargar los datos de transiciones (data/transiciones.csv)." : "Todavía no hay datos de transiciones cargados.";
+    return;
+  }
+  const pares = [...new Map(TR.map(r => [r.p0 + ">" + r.p1, { p0: r.p0, p1: r.p1 }])).values()].sort((a, b) => pkey(a.p1) - pkey(b.p1));
+  const pl = q => `${per(q.p0)} → ${per(q.p1)}`;
+  if (!TT.per || !pares.some(q => q.p0 + ">" + q.p1 === TT.per)) TT.per = pares.at(-1).p0 + ">" + pares.at(-1).p1;
+  const PRr = pares.find(q => q.p0 + ">" + q.p1 === TT.per);
+  const selP = $("#tr-per");
+  $("#tr-per-ctl").style.display = pares.length < 2 ? "none" : "";
+  selP.innerHTML = pares.map(q => `<option value="${esc(q.p0 + ">" + q.p1)}">${esc(pl(q))}</option>`).join("");
+  selP.value = TT.per; selP.onchange = () => { TT.per = selP.value; renderTransiciones(); };
+  const M = new Map(TR.filter(r => r.p0 === PRr.p0 && r.p1 === PRr.p1).map(r => [r.origen, r.v]));
+  const filas = TS.estados.filter(e => M.has(e.id)), cols = TS.estados;
+  if (!M.has(TT.orig)) TT.orig = filas[0].id;
+  const selO = $("#tr-orig");
+  selO.innerHTML = filas.map(e => `<option value="${esc(e.id)}">${esc(e.nombre)}</option>`).join("");
+  selO.value = TT.orig; selO.onchange = () => { TT.orig = selO.value; renderTransiciones(); };
+  const dif = pkey(PRr.p1) - pkey(PRr.p0);
+  const despues = dif === 4 ? "un año después" : `en el ${per(PRr.p1)}`;
+  const despuesCap = despues[0].toUpperCase() + despues.slice(1);
+  const fuente = `Fuente: EDIL en base a EPH-INDEC, ${per(PRr.p0)} y ${per(PRr.p1)}.`;
+  const nota = [TS.nota, fuente].filter(Boolean).join(" ");
+
+  // --- Destino de la situación elegida ---
+  const o = stById(TT.orig), v = M.get(TT.orig);
+  const its = cols.filter(e => v[e.id] != null).map(e => ({ key: e.id, label: e.nombre, cur: v[e.id], hl: e.id === TT.orig, sub: e.id === TT.orig ? "siguió igual" : "" }));
+  const r0 = n => nf0.format(Math.round(n));
+  const otros = its.filter(d => !d.hl).sort((a, b) => b.cur - a.cur);
+  const stay = v[TT.orig];
+  let txt = `De cada 100 personas que eran ${o.eran} en el ${per(PRr.p0)}, ${despues} ${r0(stay)} seguían en la misma situación.`;
+  if (otros.length >= 2) txt += ` ${r0(otros[0].cur)} pasaron ${stById(otros[0].key).hacia} y ${r0(otros[1].cur)}, ${stById(otros[1].key).hacia}.`;
+  $("#tr-insight").textContent = txt;
+  $("#tr-dest-t").textContent = `Dónde estaban ${despues} las personas que eran ${o.eran}`;
+  $("#tr-dest-sub").textContent = `Situación en el ${per(PRr.p1)} de quienes eran ${o.eran} en el ${per(PRr.p0)}. Suma 100%.`;
+  rowsChart($("#tr-dest"), its, { mode: "bar", max: 100, sel: TT.orig });
+  $("#tr-note1").textContent = nota;
+  $("#tr-png").onclick = () => savePng($("#tr-capture"), `transiciones_${norm(o.nombre).replace(/\s+/g, "_")}.png`, "#tr-toast");
+
+  // --- Matriz completa ---
+  const all = filas.flatMap(f => cols.map(c => M.get(f.id)[c.id])).filter(x => x != null);
+  const hi = Math.ceil(d3.max(all) / 10) * 10;
+  const col = x => d3.interpolateRgb("#fbe9e2", "#8f2a29")(Math.sqrt(x / hi));
+  const grid = $("#tr-matrix");
+  const nar = isNarrow();
+  grid.style.gridTemplateColumns = `minmax(0,${nar ? "5.6rem" : "11rem"}) repeat(${cols.length},minmax(0,1fr))`;
+  let h = `<div class="h corner">${nar ? "" : "Al comienzo ↓ / al final →"}</div>` + cols.map(c => `<div class="h">${esc(nar ? c.corto : c.nombre)}</div>`).join("");
+  filas.forEach(f => {
+    h += `<div class="r${f.id === TT.orig ? " on" : ""}" data-f="${esc(f.id)}">${esc(nar ? f.corto : f.nombre)}</div>` + cols.map(c => {
+      const x = M.get(f.id)[c.id];
+      if (x == null) return `<div class="c" style="background:var(--bg)">s/d</div>`;
+      const bg = col(x);
+      return `<div class="c${f.id === c.id ? " diag" : ""}" tabindex="0" data-f="${esc(f.id)}" data-c="${esc(c.id)}" style="background:${bg};color:${inkOn(bg)}">${nf1.format(x)}</div>`;
+    }).join("");
+  });
+  grid.innerHTML = h;
+  grid.querySelectorAll(".c[data-f]").forEach(e => {
+    const f = stById(e.dataset.f), c = stById(e.dataset.c), x = M.get(f.id)[c.id];
+    const lab = f.id === c.id ? `${pct(x)} siguió en la misma situación` : `${pct(x)} pasó a ${c.nombre.toLowerCase()}`;
+    e.setAttribute("aria-label", `De quienes eran ${f.eran} en el ${per(PRr.p0)}: ${lab}`);
+    bindTip(e, () => `<div>De quienes eran <b>${esc(f.eran)}</b><br>en el ${esc(per(PRr.p0))}</div><div><b>${esc(lab)}</b></div>`);
+    e.addEventListener("click", () => { if (TT.orig !== f.id) { TT.orig = f.id; renderTransiciones(); } });
+  });
+  grid.querySelectorAll(".r[data-f]").forEach(e => e.addEventListener("click", () => { TT.orig = e.dataset.f; renderTransiciones(); }));
+  $("#tr-ramp").innerHTML = `<span>0%</span><span class="bar" style="background:linear-gradient(90deg,${d3.range(0, 1.01, .25).map(t => col(t * hi)).join(",")})"></span><span>${hi}%</span><span style="margin-left:10px">Recuadro: siguió en la misma situación</span>`;
+  $("#tr-m-sub").textContent = `Cada fila es la situación en el ${per(PRr.p0)} y cada columna, la situación en el ${per(PRr.p1)}. Los porcentajes de cada fila suman 100. Tocá una fila para verla arriba en detalle.`;
+  const g = (a, b) => M.get(a)?.[b];
+  const fz = g("Asal_informal", "Asal_formal"), iz = g("Asal_formal", "Asal_informal");
+  $("#tr-m-insight").textContent = fz != null && iz != null
+    ? `${despuesCap}, ${pct(fz)} de quienes eran asalariados informales tenía un empleo asalariado formal. En sentido inverso, ${pct(iz)} de los asalariados formales había pasado a la informalidad.` : "";
+  const sumas = filas.map(f => d3.sum(cols, c => M.get(f.id)[c.id] ?? 0));
+  $("#tr-note2").textContent = nota + (sumas.some(x => Math.abs(x - 100) > .25) ? " Por redondeo, algunas filas pueden no sumar exactamente 100." : "");
+  $("#tr-mpng").onclick = () => savePng($("#tr-mcapture"), "transiciones_matriz.png", "#tr-mtoast");
+  table($("#tr-table"), ["Situación al comienzo", ...cols.map(c => c.nombre)], filas.map(f => [f.nombre, ...cols.map(c => pct(M.get(f.id)[c.id]))]), cols.map((_, i) => i + 1));
+}
+
 /* ============================ ROUTER ============================ */
-const VIEWS = { inicio: renderInicio, explorar: renderExplorar, series: renderSeries, territorio: renderTerritorio, ingresos: renderIngresos, "america-latina": renderAL, metodologia: () => {} };
+const VIEWS = { inicio: renderInicio, explorar: renderExplorar, series: renderSeries, territorio: renderTerritorio, ingresos: renderIngresos, "america-latina": renderAL, transiciones: renderTransiciones, metodologia: () => {} };
 const draws = {};
 let current = null;
 function route() {
@@ -673,12 +776,12 @@ function route() {
 }
 const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || "#1a6a9c";
 let rsT;
-const ro = new ResizeObserver(() => { clearTimeout(rsT); rsT = setTimeout(() => { const v = current; if (v === "inicio") draws.home?.(); if (v === "series") draws.series?.(); if (v === "territorio") draws.map?.(); if (v === "america-latina") draws.al?.(); if (v === "explorar" && X.view === "bub") draws.bub?.(); }, 120); });
+const ro = new ResizeObserver(() => { clearTimeout(rsT); rsT = setTimeout(() => { const v = current; if (v === "inicio") draws.home?.(); if (v === "series") draws.series?.(); if (v === "territorio") draws.map?.(); if (v === "america-latina") draws.al?.(); if (v === "transiciones" && TR) renderTransiciones(); if (v === "explorar" && X.view === "bub") draws.bub?.(); }, 120); });
 ro.observe(document.body);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => route());
 new MutationObserver(() => route()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 window.addEventListener("hashchange", route);
-$("#m-csv").addEventListener("click", async e => { if (!DL) return; e.preventDefault(); saveBlob("informalidad.csv", await (await fetch("data/informalidad.csv")).blob()); });
+$("#m-csv")?.addEventListener("click", async e => { if (!DL) return; e.preventDefault(); saveBlob("informalidad.csv", await (await fetch("data/informalidad.csv")).blob()); });
 document.addEventListener("scroll", hideTip, { passive: true });
 
 /* ============================ CARGA ============================ */
@@ -693,3 +796,6 @@ Promise.all([d3.text("data/informalidad.csv"), d3.text("data/aglomerados.csv"), 
     document.querySelector("main").insertAdjacentHTML("afterbegin", `<div class="wrap loading">No se pudieron cargar los datos (${esc(err.message)}). Si abriste el archivo directamente desde la computadora, usá un servidor local o la versión publicada.</div>`);
   });
 }
+
+/* Flecha de la portada: baja a la sección siguiente */
+document.querySelectorAll(".scrollcue").forEach(b => b.addEventListener("click", () => b.closest(".hero")?.nextElementSibling?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })));

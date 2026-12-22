@@ -291,7 +291,7 @@ function renderEmpleo() {
   $("#e-note").textContent = `${E.med === "idx" ? `Índice ${mc(F.base)} = 100. ` : ""}Series sin estacionalidad. Fuente: EDIL en base a SIPA.`;
   const ksT = d3.range(E.from, E.to + 1);
   table($("#e-table"), ["Mes", ...sel.map(s => s.name + " (miles)")], ksT.map(k => [mc(k), ...sel.map(s => s.m.has(k) ? nf1.format(s.m.get(k)) : "s/d")]), sel.map((_, i) => i + 1));
-  $("#e-csv").onclick = () => download("empleo_registrado.csv", "#e-toast", toCSV(["periodo", ...sel.map(s => s.id + "_miles")], ksT.map(k => [pfrom(k), ...sel.map(s => s.m.get(k) ?? "")])));
+  if ($("#e-csv")) $("#e-csv").onclick = () => download("empleo_registrado.csv", "#e-toast", toCSV(["periodo", ...sel.map(s => s.id + "_miles")], ksT.map(k => [pfrom(k), ...sel.map(s => s.m.get(k) ?? "")])));
   $("#e-png").onclick = () => savePng($("#e-capture"), "empleo_registrado.png", "#e-toast");
 }
 
@@ -334,7 +334,7 @@ function renderRamas() {
   hm.querySelectorAll(".c[data-r]").forEach(c => { const r = c.dataset.r, j = +c.dataset.k; bindTip(c, () => `<div>${esc(r)}, ${esc(ml(j))}</div><div><b>${pctS(val(r, j))}</b> frente al mes anterior</div>`); });
   $("#r-heat-sub").textContent = `Variación mensual del empleo en cada rama, de ${ml(ks[0])} a ${ml(k)}. Coral: caída. Azul: aumento.`;
   $("#r-heat-lg").innerHTML = `<span>${pctS(-ext)}</span><span class="bar" style="background:linear-gradient(90deg,${[-1, -.5, 0, .5, 1].map(t => divColor(t * ext, ext)).join(",")})"></span><span>${pctS(ext)}</span>`;
-  $("#r-csv").onclick = () => download("empleo_por_rama.csv", "#r-toast", toCSV(["rama", "miles_" + pfrom(k), "variacion_abs_miles", "variacion_pct"], its.list.map(d => { const c = change(ser("empleo", "rama", d.key), k); return [d.key, c.v, c.abs, c.pct]; })));
+  if ($("#r-csv")) $("#r-csv").onclick = () => download("empleo_por_rama.csv", "#r-toast", toCSV(["rama", "miles_" + pfrom(k), "variacion_abs_miles", "variacion_pct"], its.list.map(d => { const c = change(ser("empleo", "rama", d.key), k); return [d.key, c.v, c.abs, c.pct]; })));
   $("#r-png").onclick = () => savePng($("#r-capture"), "empleo_por_rama.png", "#r-toast");
 }
 
@@ -401,7 +401,8 @@ function renderProvincias() {
   draws.pmap();
   $("#p-lg").innerHTML = `<span>${pctS(-ext)}</span><span class="bar" style="background:linear-gradient(90deg,${[-1, -.5, 0, .5, 1].map(t => divColor(t * ext, ext)).join(",")})"></span><span>${pctS(ext)}</span>`;
   $("#p-note").textContent = `Variación ${F.mode === "base" ? "desde " + mc(F.base) : F.mode === "mes" ? "mensual" : "interanual"} del empleo asalariado registrado del sector privado, sin estacionalidad.${k < empLast && F.latest ? ` Los datos por provincia llegan hasta ${ml(k)}.` : ""} Fuente: EDIL en base a SIPA.`;
-  $("#p-csv").onclick = () => download("empleo_por_provincia.csv", "#p-toast", toCSV(["provincia", "miles_" + pfrom(k), "variacion_abs_miles", "variacion_pct"], its.list.map(d => [d.key, d.lvl, d.abs, d.v])));
+  $("#p-png").onclick = () => savePng($("#p-capture"), "empleo_por_provincia.png", "#p-toast");
+  if ($("#p-csv")) $("#p-csv").onclick = () => download("empleo_por_provincia.csv", "#p-toast", toCSV(["provincia", "miles_" + pfrom(k), "variacion_abs_miles", "variacion_pct"], its.list.map(d => [d.key, d.lvl, d.abs, d.v])));
 }
 
 /* ============================ SALARIOS ============================ */
@@ -428,7 +429,7 @@ function renderSalarios() {
   $("#w-lg").innerHTML = lines.map(s => `<span><i class="ln" style="background:${s.color}"></i>${esc(s.name)}</span>`).join("");
   draws.w = () => lineChart($("#w-chart"), lines, { from, to: kmax, yRef: 100, endLabels: true, vFmt: v => nf1.format(v), mark: F.base, markLabel: "Mes base" });
   draws.w();
-  $("#w-csv").onclick = () => download("salarios_reales.csv", "#w-toast", toCSV(["periodo", ...SS.map(s => s.id)], d3.range(kmin, kmax + 1).map(k => [pfrom(k), ...SS.map(s => s.m.get(k) ?? "")])));
+  if ($("#w-csv")) $("#w-csv").onclick = () => download("salarios_reales.csv", "#w-toast", toCSV(["periodo", ...SS.map(s => s.id)], d3.range(kmin, kmax + 1).map(k => [pfrom(k), ...SS.map(s => s.m.get(k) ?? "")])));
   $("#w-png").onclick = () => savePng($("#w-capture"), "salarios_reales.png", "#w-toast");
   // SMVM largo
   const sm = ser("smvm", "smvm", "Real"), smn = ser("smvm", "smvm", "Nominal"), kL = last(sm);
@@ -467,7 +468,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => rout
 new MutationObserver(() => route()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 window.addEventListener("hashchange", route);
 document.addEventListener("scroll", hideTip, { passive: true });
-$("#m-csv").addEventListener("click", async e => { if (!DL) return; e.preventDefault(); saveBlob("formal.csv", await (await fetch("data/formal.csv")).blob()); });
+$("#m-csv")?.addEventListener("click", async e => { if (!DL) return; e.preventDefault(); saveBlob("formal.csv", await (await fetch("data/formal.csv")).blob()); });
 
 /* ============================ CARGA ============================ */
 let D = [];
@@ -485,3 +486,6 @@ d3.text("data/formal.csv").then(t => {
   document.querySelector("main").insertAdjacentHTML("afterbegin", `<div class="wrap loading">No se pudieron cargar los datos (${esc(err.message)}). Si abriste el archivo directamente desde la computadora, usá un servidor local o la versión publicada.</div>`);
 });
 }
+
+/* Flecha de la portada: baja a la sección siguiente */
+document.querySelectorAll(".scrollcue").forEach(b => b.addEventListener("click", () => b.closest(".hero")?.nextElementSibling?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })));

@@ -29,7 +29,7 @@
   </div>
   <nav class="sec" aria-label="Secciones">
     <div class="wrap">
-      <a href="#inicio" data-v="inicio"><svg class="ic" aria-hidden="true"><use href="#i-nav_inicio"/></svg>Lo más nuevo</a>
+      <a href="#inicio" data-v="inicio"><svg class="ic" aria-hidden="true"><use href="#i-nav_inicio"/></svg>Inicio</a>
       <a href="#empleo" data-v="empleo"><svg class="ic" aria-hidden="true"><use href="#i-nav_empleo"/></svg>Empleo</a>
       <a href="#ramas" data-v="ramas"><svg class="ic" aria-hidden="true"><use href="#i-nav_ramas"/></svg>Ramas de actividad</a>
       <a href="#provincias" data-v="provincias"><svg class="ic" aria-hidden="true"><use href="#i-nav_prov"/></svg>Provincias</a>
@@ -49,9 +49,9 @@
         <h1 id="t-inicio">El empleo asalariado registrado, mes a mes</h1>
         <div class="big"><b id="h-big"></b><span id="h-delta"></span></div>
         <div class="cta">
-          <a href="#empleo">Explorar los datos</a>
           <a id="h-pdf" href="https://economicas.uba.ar/iiep/wp-content/uploads/InformeEDIL-NOV-2026.pdf">Leer el informe (PDF)</a>
         </div>
+        <p class="credits"><span><b>Coordinación:</b> Roxana Maurizio y Luis Beccaria</span><span><b>Colaboración:</b> Tomás Álvarez, Sol Catania, Antonia Chicaiza y Anahí Di Lalla</span></p>
       </div>
       <div>
         <div class="months" id="months" role="img" aria-label="Últimos 24 meses del empleo asalariado privado"></div>
@@ -59,6 +59,7 @@
         <div class="mkey"><span><i style="background:#fff"></i>Creció</span><span><i style="background:#ee6362"></i>Cayó</span><span><i style="background:#ffffff40"></i>Sin cambios</span></div>
       </div>
     </div>
+    <button class="scrollcue" type="button" aria-label="Ver más datos abajo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <div class="band">
     <div class="wrap">
@@ -81,16 +82,6 @@
         <p class="muted" style="margin-top:8px" id="rh-sub"></p>
         <div class="drows" id="f-rh"></div>
         <p class="note"><a href="#ramas">Ver el detalle por rama</a></p>
-      </div>
-    </div>
-  </div>
-  <div class="band">
-    <div class="wrap">
-      <h2 style="margin-bottom:18px">Seguí explorando</h2>
-      <div class="grid3">
-        <a class="card go" href="#provincias"><svg class="ic" aria-hidden="true"><use href="#i-nav_prov"/></svg><h3>Tu provincia</h3><p>Cómo evolucionó el empleo privado registrado en cada provincia.</p></a>
-        <a class="card go" href="#salarios"><svg class="ic" aria-hidden="true"><use href="#i-nav_sal"/></svg><h3>Salarios</h3><p>Remuneración real, índice de salarios y salario mínimo.</p></a>
-        <a class="card go" href="../informalidad/index.html"><svg class="ic" aria-hidden="true"><use href="#i-personas"/></svg><h3>Empleo informal</h3><p>El otro informe de EDIL: la informalidad laboral trimestre a trimestre.</p></a>
       </div>
     </div>
   </div>
@@ -117,7 +108,7 @@
       <div class="legend" id="e-lg"></div>
       <div id="e-capture" style="background:var(--bg)"><div class="fig tall" id="e-chart"></div></div>
       <p class="note" id="e-note"></p>
-      <div class="tools"><button class="btn" id="e-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button><button class="btn" id="e-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button><span class="toast" id="e-toast" role="status"></span></div>
+      <div class="tools"><button class="btn" id="e-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button><span class="toast" id="e-toast" role="status"></span></div>
       <details class="tbl"><summary>Ver los datos en una tabla</summary><div class="scroll" id="e-table"></div></details>
     </div>
   </div>
@@ -132,7 +123,7 @@
       <p class="insight" id="r-ins"></p>
       <div id="r-capture" style="background:var(--bg)"><div class="drows" id="r-rows"></div></div>
       <p class="note" id="r-note"></p>
-      <div class="tools"><button class="btn" id="r-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button><button class="btn" id="r-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button><span class="toast" id="r-toast" role="status"></span></div>
+      <div class="tools"><button class="btn" id="r-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button><span class="toast" id="r-toast" role="status"></span></div>
     </div>
   </div>
   <div class="band alt">
@@ -162,7 +153,7 @@
       <div class="controls" style="border-top:0;padding-top:0"><label class="ctl"><span>Provincia</span><select id="p-sel" class="wide"></select></label></div>
       <p class="insight" id="p-ins"></p>
       <div class="mapwrap">
-        <div><div class="pmap" id="p-map" role="img" aria-label="Mapa de provincias coloreado según la variación del empleo privado registrado"></div><div class="divleg" id="p-lg"></div></div>
+        <div id="p-capture" style="background:var(--bg)"><div class="pmap" id="p-map" role="img" aria-label="Mapa de provincias coloreado según la variación del empleo privado registrado"></div><div class="divleg" id="p-lg"></div></div>
         <div>
           <div class="pcard" id="p-card" aria-live="polite"></div>
           <div class="fig sm" id="p-ser" style="margin-top:12px"></div>
@@ -170,7 +161,7 @@
         </div>
       </div>
       <p class="note" id="p-note"></p>
-      <div class="tools"><button class="btn" id="p-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button><span class="toast" id="p-toast" role="status"></span></div>
+      <div class="tools"><button class="btn" id="p-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar mapa (PNG)</button><span class="toast" id="p-toast" role="status"></span></div>
     </div>
   </div>
 </section>
@@ -193,7 +184,7 @@
       <div class="legend" id="w-lg"></div>
       <div id="w-capture" style="background:var(--bg2)"><div class="fig tall" id="w-chart"></div></div>
       <p class="note">Índice de salarios del INDEC deflactado por IPC. Remuneración promedio SIPA de asalariados privados registrados, sin estacionalidad.</p>
-      <div class="tools"><button class="btn" id="w-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button><button class="btn" id="w-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button><span class="toast" id="w-toast" role="status"></span></div>
+      <div class="tools"><button class="btn" id="w-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button><span class="toast" id="w-toast" role="status"></span></div>
     </div>
   </div>
   <div class="band">
@@ -235,12 +226,10 @@
       </dl>
       <h3>Meses distintos según la fuente</h3>
       <p>Cada fuente se publica con un rezago distinto, por eso el último dato de empleo, de salarios y del salario mínimo puede corresponder a meses diferentes. Cada cifra indica su mes.</p>
-      <h3>Descargar la base completa</h3>
-      <p><a href="data/formal.csv" download id="m-csv">formal.csv</a> contiene todos los datos del tablero en formato largo, separado por punto y coma.</p>
       <h3>Cómo citar</h3>
       <p class="cite" id="cite">EDIL (2026). Panorama del empleo asalariado formal y de las remuneraciones. Tablero de datos, informe de noviembre de 2026. Instituto Interdisciplinario de Economía Política (IIEP), UBA-CONICET.</p>
       <h3>Equipo</h3>
-      <dl><dt>Coordinación</dt><dd>Roxana Maurizio y Luis Beccaria</dd><dt>Colaboración</dt><dd>Anahí Di Lalla y Tomás Álvarez</dd></dl>
+      <dl><dt>Coordinación</dt><dd>Roxana Maurizio y Luis Beccaria</dd><dt>Colaboración</dt><dd>Tomás Álvarez, Sol Catania, Antonia Chicaiza y Anahí Di Lalla</dd></dl>
     </div>
   </div>
 </section>
@@ -248,7 +237,7 @@
 
 <footer>
   <div class="wrap">
-    <div><b>EDIL</b><br>Empleo, distribución e instituciones laborales<br>IIEP UBA-CONICET</div>
+    <div><b>EDIL</b><br>Empleo, distribución e instituciones laborales<br>IIEP UBA-CONICET<img class="inst" src="../assets/logos-instituciones.png" alt="Universidad de Buenos Aires, CONICET e IIEP" width="143" height="69"></div>
     <div><b>Seguinos</b><br><a href="https://x.com/edil_iiep">X: @edil_iiep</a><br><a href="https://www.instagram.com/edil_iiep">Instagram: @edil_iiep</a></div>
     <div><b>Más información</b><br><a href="https://economicas.uba.ar/iiep/edil">economicas.uba.ar/iiep/edil</a><br><a id="f-pdf" href="https://economicas.uba.ar/iiep/wp-content/uploads/InformeEDIL-NOV-2026.pdf">Informe completo (PDF)</a></div>
   </div>

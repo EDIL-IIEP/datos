@@ -31,7 +31,7 @@
   </div>
   <nav class="sec" aria-label="Secciones">
     <div class="wrap">
-      <a href="#inicio" data-v="inicio"><svg class="ic" aria-hidden="true"><use href="#i-nav_inicio"/></svg>Lo más nuevo</a>
+      <a href="#inicio" data-v="inicio"><svg class="ic" aria-hidden="true"><use href="#i-nav_inicio"/></svg>Inicio</a>
       <a href="#tasas" data-v="tasas"><svg class="ic" aria-hidden="true"><use href="#i-nav_series"/></svg>Tasas principales</a>
       <a href="#horas" data-v="horas"><svg class="ic" aria-hidden="true"><use href="#i-nav_horas"/></svg>Horas y pluriempleo</a>
       <a href="#grupos" data-v="grupos"><svg class="ic" aria-hidden="true"><use href="#i-nav_explorar"/></svg>Empleo por grupo</a>
@@ -57,6 +57,7 @@
           <a href="#tasas">Ver las tasas desde 2003</a>
           <a href="#composicion">Composición del empleo</a>
         </div>
+        <p class="credits"><span><b>Coordinación:</b> Roxana Maurizio y Luis Beccaria</span><span><b>Colaboración:</b> Tomás Álvarez, Sol Catania, Antonia Chicaiza y Anahí Di Lalla</span></p>
       </div>
       <figure class="ldata" id="ldata" aria-describedby="ld-cap">
         <div class="ld-row"><span class="ld-bar pob" style="--w:100%"><span class="ld-lab"><b id="ld-pob-v">&nbsp;</b><span id="ld-pob-l">Población</span></span></span></div>
@@ -65,6 +66,7 @@
         <figcaption id="ld-cap">&nbsp;</figcaption>
       </figure>
     </div>
+    <button class="scrollcue" type="button" aria-label="Ver más datos abajo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
 
   <div class="band">
@@ -91,18 +93,6 @@
       <p class="note"><a href="#variacion">Ver el detalle</a></p>
     </div>
   </div>
-
-  <div class="band alt">
-    <div class="wrap">
-      <h2>Explorá los datos</h2>
-      <div class="grid4" style="margin-top:16px">
-        <a class="card go" href="#tasas"><svg class="ic" aria-hidden="true"><use href="#i-nav_series"/></svg><h3>Tasas principales</h3><p>Actividad, empleo, desocupación y subocupación desde 2003, por población y sexo.</p></a>
-        <a class="card go" href="#horas"><svg class="ic" aria-hidden="true"><use href="#i-nav_horas"/></svg><h3>Horas y pluriempleo</h3><p>Cuántas horas se trabaja y cuántas personas tienen más de un empleo.</p></a>
-        <a class="card go" href="#grupos"><svg class="ic" aria-hidden="true"><use href="#i-nav_explorar"/></svg><h3>Empleo por grupo</h3><p>Qué proporción de cada grupo tiene trabajo, según sexo, edad, educación, región y aglomerado.</p></a>
-        <a class="card go" href="#composicion"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><h3>Composición del empleo</h3><p>Cómo se reparten las personas ocupadas: quiénes son y en qué trabajan.</p></a>
-      </div>
-    </div>
-  </div>
 </section>
 
 <!-- ===================== TASAS ===================== -->
@@ -125,7 +115,6 @@
         <p class="note" id="s-note"></p>
       </div>
       <div class="tools">
-        <button class="btn" id="s-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button>
         <button class="btn" id="s-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button>
         <button class="btn" id="s-link" type="button"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Copiar enlace</button>
         <span class="toast" id="s-toast" role="status"></span>
@@ -153,7 +142,6 @@
         <p class="note" id="h-note"></p>
       </div>
       <div class="tools">
-        <button class="btn" id="h-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button>
         <button class="btn" id="h-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button>
         <span class="toast" id="h-toast" role="status"></span>
       </div>
@@ -191,7 +179,6 @@
         <p class="note" id="q-note"></p>
       </div>
       <div class="tools">
-        <button class="btn" id="q-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button>
         <button class="btn" id="q-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button>
         <button class="btn" id="q-link" type="button"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Copiar enlace</button>
         <span class="toast" id="q-toast" role="status"></span>
@@ -208,7 +195,6 @@
       <div class="ramp" id="hm-ramp" style="margin-top:12px"></div></div>
       <p class="note" id="hm-note"></p>
       <div class="tools">
-        <button class="btn" id="hm-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button>
         <button class="btn" id="hm-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button>
         <span class="toast" id="hm-toast" role="status"></span>
       </div>
@@ -232,7 +218,6 @@
         <p class="note" id="c-note"></p>
       </div>
       <div class="tools">
-        <button class="btn" id="c-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button>
         <button class="btn" id="c-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button>
         <button class="btn" id="c-link" type="button"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Copiar enlace</button>
         <span class="toast" id="c-toast" role="status"></span>
@@ -256,7 +241,6 @@
         <p class="note" id="v-note"></p>
       </div>
       <div class="tools">
-        <button class="btn" id="v-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button>
         <button class="btn" id="v-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button>
         
         <span class="toast" id="v-toast" role="status"></span>
@@ -298,12 +282,10 @@
       </dl>
       <h3>Variación del empleo</h3>
       <p>Diferencia en la cantidad de personas ocupadas entre el último trimestre con microdatos y el mismo trimestre del año anterior, separada por categoría ocupacional y formalidad. La informalidad sigue la definición del INDEC (disponible desde el cuarto trimestre de 2023): asalariados sin descuento jubilatorio, independientes de unidades productivas informales y trabajadores familiares sin remuneración, que se suman a los independientes informales. En puntos porcentuales, cada barra muestra cuánto aportó el grupo a la variación porcentual del total de ocupados; la suma de los aportes es esa variación.</p>
-      <h3>Descargar la base completa</h3>
-      <p><a href="data/empleo.csv" download id="m-csv">empleo.csv</a> contiene todos los datos del tablero en formato largo, separado por punto y coma.</p>
       <h3>Cómo citar</h3>
       <p class="cite" id="cite">EDIL (2027). Panorama del empleo. Tablero de datos. Instituto Interdisciplinario de Economía Política (IIEP), UBA-CONICET.</p>
       <h3>Equipo</h3>
-      <dl><dt>Coordinación</dt><dd>Roxana Maurizio y Luis Beccaria</dd><dt>Elaboración</dt><dd>Equipo EDIL</dd></dl>
+      <dl><dt>Coordinación</dt><dd>Roxana Maurizio y Luis Beccaria</dd><dt>Colaboración</dt><dd>Tomás Álvarez, Sol Catania, Antonia Chicaiza y Anahí Di Lalla</dd></dl>
     </div>
   </div>
 </section>
@@ -311,7 +293,7 @@
 
 <footer>
   <div class="wrap">
-    <div><b>EDIL</b><br>Empleo, distribución e instituciones laborales<br>IIEP UBA-CONICET</div>
+    <div><b>EDIL</b><br>Empleo, distribución e instituciones laborales<br>IIEP UBA-CONICET<img class="inst" src="../assets/logos-instituciones.png" alt="Universidad de Buenos Aires, CONICET e IIEP" width="143" height="69"></div>
     <div><b>Seguinos</b><br><a href="https://x.com/edil_iiep">X: @edil_iiep</a><br><a href="https://www.instagram.com/edil_iiep">Instagram: @edil_iiep</a></div>
     <div><b>Más información</b><br><a href="https://economicas.uba.ar/iiep/edil">economicas.uba.ar/iiep/edil</a></div>
   </div>
