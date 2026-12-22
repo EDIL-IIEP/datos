@@ -36,7 +36,7 @@ local usuario = c(username)
 
 if "`usuario'" == "msolc" {
     global DROPBOX = "C:/Users/msolc/Dropbox"
-    global REPO    = "C:/Users/msolc/Documents/GitHub/edil-datos"
+    global REPO    = "C:/Users/msolc/Documents/Sol/EDIL/datos"
 }
 if "`usuario'" == "alvar" {
     global DROPBOX = "C:/Users/alvar/Dropbox"
@@ -60,16 +60,16 @@ if "$DROPBOX" == "" | "$REPO" == "" {
 
 * Último trimestre con microdatos. Formato TAA: 326 = 3T 2026.
 * El trimestre interanual se calcula solo.
-global TRIM_ACTUAL = 326
+global TRIM_ACTUAL = 226
 
 * 1 = procesar, 0 = no
 global HACER_EMPLEO       = 1
 global HACER_INFORMALIDAD = 0
-global HACER_SERIE_LARGA  = 0   // 1 solo la primera vez o si cambia una definición (tarda: abre todas las bases desde 3T 2003)
+global HACER_SERIE_LARGA  = 1   // 1 solo la primera vez o si cambia una definición (tarda: abre todas las bases desde 3T 2003)
 global ARMAR_PAGINA_EMPLEO = 1  // junta microdatos + serie larga + datos manuales y guarda empleo/data/empleo.csv
 
 * Carpetas de salida (dentro de Dropbox\EDIL\Informes)
-global CARPETA_EMPLEO       = "$DROPBOX/EDIL/Informes/EMPLEO TOTAL/2026T3"
+global CARPETA_EMPLEO       = "$DROPBOX/EDIL/Informes/EMPLEO TOTAL/2026T2"
 global CARPETA_INFORMALIDAD = "$DROPBOX/EDIL/Informes/EMPLEO INFORMAL/INFORME 10. DIC 2026"
 
 
