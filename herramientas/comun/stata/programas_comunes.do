@@ -85,6 +85,23 @@ program define tasas_principales
     syntax, Frame(name) [SINPERsonas]
 
     preserve
+    * Algunas bases viejas traen variables como texto: se pasan a número
+    foreach v in estado ch04 ch06 pondera intensi {
+        capture confirm string variable `v'
+        if !_rc quietly destring `v', replace force
+    }
+    capture confirm numeric variable pondera
+    if _rc {
+        di as error "$PERIODO: la base no tiene la variable pondera; no se calculan las tasas"
+        restore
+        exit
+    }
+    quietly summarize pondera, meanonly
+    if r(N) == 0 | r(sum) == 0 {
+        di as error "$PERIODO: la base no tiene un ponderador (pondera) válido; no se calculan las tasas"
+        restore
+        exit
+    }
     quietly {
         * Variables ya multiplicadas por el ponderador: la suma da personas
         gen double _pob = pondera
@@ -116,6 +133,10 @@ program define tasas_principales
                     local `x' = r(sum)
                 }
                 if !`hay_sub' local sub = .
+            }
+            if `pob' == 0 | `act' == 0 {
+                di as error "$PERIODO: sin casos para `p' / `cat' (población `pob', activos `act'); no se calculan sus tasas"
+                continue
             }
             frame post `frame' ("actividad")    ("`p'") ("`cat'") ("") ("$PERIODO") (100 * `act' / `pob') ("%") ("")
             frame post `frame' ("empleo")       ("`p'") ("`cat'") ("") ("$PERIODO") (100 * `ocu' / `pob') ("%") ("")

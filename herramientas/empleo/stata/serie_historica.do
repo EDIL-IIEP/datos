@@ -35,7 +35,13 @@ forvalues anio = 2003/$ANIO {
 }
 
 frame res_serie {
-    assert !missing(valor)
+    * Tasas sin valor (denominador en cero): se informan y quedan afuera
+    quietly count if missing(valor)
+    if r(N) > 0 {
+        di as error _n "OJO: `r(N)' tasas quedaron sin valor y no entran en la serie. Por trimestre e indicador:"
+        tab periodo indicador if missing(valor)
+        drop if missing(valor)
+    }
     duplicates report indicador variable categoria subgrupo periodo
     assert r(unique_value) == r(N)
     replace valor = round(valor, 0.000001)

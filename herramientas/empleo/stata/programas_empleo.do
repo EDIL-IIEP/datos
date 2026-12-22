@@ -216,10 +216,11 @@ program define emp_calc
         if "`subgrupo'" != "" decode `subgrupo', gen(_sub)
         else gen str1 _sub = ""
     }
-    capture assert _cat != "" & _sub != ""
+    * (sin subgrupo, _sub queda vacío a propósito: solo se controla si hay subgrupo)
+    capture assert _cat != "" & ("`subgrupo'" == "" | _sub != "")
     if _rc {
         di as error "emp_calc `nombre': hay valores sin nombre (etiqueta)."
-        list `varlist' `subgrupo' _cat _sub if _cat == "" | _sub == ""
+        list `varlist' `subgrupo' _cat _sub if _cat == "" | ("`subgrupo'" != "" & _sub == "")
         exit 459
     }
 
