@@ -69,6 +69,24 @@ Si algo se publicó mal, en GitHub Desktop, pestaña *History*, clic derecho sob
 - **Sí:** el código (`herramientas/`), las páginas y las bases agregadas (`empleo/data/`, `informalidad/data/`, `formal/data/`, `serie_tasas.csv`, `datos_manuales.csv`).
 - **No:** microdatos, logs, salidas de Stata (`empleo_microdatos.csv`, `informalidad_microdatos.csv`) ni gráficos del informe. Todo eso queda en Dropbox.
 
+## Datos manuales: qué cargar cada trimestre
+
+Cada tablero tiene un `datos_manuales.csv` con lo que **no** sale de los microdatos. Al lado hay una `plantilla_datos_manuales.csv` con las filas necesarias para un trimestre: copiar esas filas al final de `datos_manuales.csv`, reemplazar `AAAAT#` por el trimestre (por ejemplo `2026T4`) y completar `valor` (punto decimal; porcentajes como `45.9`, personas sin puntos de miles). Si un valor queda vacío, el control no deja guardar la base.
+
+**Empleo** (`herramientas/empleo/datos/`), cuando sale el informe de mercado de trabajo del INDEC: 4 filas, las tasas de la población total (actividad, empleo, desocupación y subocupación). Cuando después llegan los microdatos, Stata calcula lo mismo; las filas manuales se pueden dejar (mandan ellas) o borrar.
+
+**Informalidad** (`herramientas/informalidad/datos/`), con el trimestre general del informe (el más reciente, por ejemplo 2T):
+
+| Bloque | Filas | Para qué |
+|---|---|---|
+| Serie por categoría ocupacional | `incidencia` (Total, Asalariado, Independientes, Patrón, Cuenta propia) e `informales` y `ocupados` (Total, Asalariado) | Serie larga, portada y gráfico de categoría ocupacional |
+| Composición de los informales | `composicion_informales` por categoría (4 filas, suman 100) | Composición en la portada |
+| Variación interanual | `variacion_informales` (Total, Asalariado, Independientes, Patrón, Cuenta propia), en personas; en `nota`, qué trimestres compara | Cascada de la portada |
+| Brecha salarial | `brecha_salarial` Total, con el trimestre de los microdatos (por ejemplo 1T) | Sección de ingresos |
+| América Latina | `incidencia` por `pais` (10 países). Solo cuando hay datos nuevos; si un país tiene un dato más viejo, aclararlo en `nota` (por ejemplo "Dato de 4T 2025") | Mapa de América Latina |
+
+Las filas de `composicion_empleo` y `tasa_empleo` que tenía la base original hoy no las usa el tablero: no hace falta seguir cargándolas.
+
 ## Estructura
 
 ```
