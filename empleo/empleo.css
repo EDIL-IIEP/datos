@@ -1,0 +1,109 @@
+/* Panorama del empleo: lo propio de este tablero (se carga después de edil.css).
+   COLOR: siena como acento (la pastilla del logo que le toca), sobre una portada clara.
+   La portada usa los tres colores del logo: es el logo de EDIL hecho con datos. */
+body[data-informe=empleo]{
+  --siena:light-dark(#a3501e,#d0703a);
+  --now:var(--siena);
+  --prev:light-dark(#1a6a9c,#4f9dd0);
+  --e1:light-dark(#a3501e,#d0703a);
+  --e2:light-dark(#1a6a9c,#4f9dd0);
+  --e3:light-dark(#d4901f,#b8862a);
+  --e4:light-dark(#1c97ac,#22a79a);
+  --e5:light-dark(#7b5ea7,#a07acc);
+  --field:light-dark(#fbefe4,#2a1c13);
+  --onfield:var(--ink);
+  --onfield2:light-dark(#8a4318,#f0c3a0);
+  --track:light-dark(#f1dccb,#3b2a1e);
+  --l-coral:#ee6362; --l-sand:#f1a960; --l-petrol:light-dark(#27587a,#3f7fae);
+}
+.reports a[data-r=emp]{--pill:#f1a960}
+body[data-informe=empleo] nav.sec a[aria-current=page]{border-color:var(--siena)}
+body[data-informe=empleo] nav.sec a[aria-current=page] .ic,
+body[data-informe=empleo] .go .ic,
+body[data-informe=empleo] .stat .l .ic{color:var(--siena)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+
+/* aviso de datos ilustrativos */
+[hidden]{display:none!important}
+.iluwrap{background:var(--bg2);border-bottom:1px solid var(--line)}
+.ilubar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin:0;padding:10px 0}
+
+/* ---------- portada: el logo hecho con datos ---------- */
+body[data-informe=empleo] .hero{border-bottom:1px solid var(--line)}
+body[data-informe=empleo] .hero h1{font-size:clamp(30px,4.2vw,50px)}
+.hero .lede{font-size:18px;line-height:1.45;margin:18px 0 0;max-width:46ch;color:var(--ink)}
+.hero .lede b{font-variant-numeric:tabular-nums}
+body[data-informe=empleo] .hero .cta a:first-child{background:var(--siena);color:#fff}
+body[data-informe=empleo] .hero .cta a:last-child{color:var(--siena);box-shadow:inset 0 0 0 2px var(--siena)}
+.ldata{margin:0;display:grid;gap:clamp(10px,1.4vw,16px)}
+.ld-row{position:relative;height:clamp(56px,7vw,78px)}
+.ld-track{position:absolute;inset:0;border-radius:99px;background:var(--track)}
+.ld-bar{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;overflow:hidden;
+  transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.ldata.on .ld-bar{width:var(--w)}
+.ld-bar.pob{background:var(--l-coral);color:#3a1212}
+.ld-bar.act{background:var(--l-sand);color:#3b2207;transition-delay:.15s}
+.ld-bar.ocu{background:var(--l-petrol);color:#fff;transition-delay:.3s}
+.ld-sub{position:absolute;right:0;top:0;bottom:0;width:var(--s,0%);
+  background:repeating-linear-gradient(135deg,#ffffff55 0 5px,transparent 5px 10px),light-dark(#5f93b8,#6aa3cc)}
+.ld-lab{position:absolute;left:clamp(16px,2vw,26px);top:50%;transform:translateY(-50%);display:flex;align-items:baseline;gap:10px;white-space:nowrap;font-weight:700;font-size:clamp(14px,1.5vw,17px)}
+.ld-lab b{font-family:var(--fh);font-size:clamp(24px,3vw,36px);font-weight:800;letter-spacing:-.02em}
+.ldata figcaption{font-size:14px;color:var(--ink2);line-height:1.45;margin-top:4px}
+.ldata figcaption i{display:inline-block;width:22px;height:10px;border-radius:5px;vertical-align:-1px;margin-right:5px}
+.ldata figcaption i.sub{background:repeating-linear-gradient(135deg,#ffffff66 0 3px,transparent 3px 6px),light-dark(#5f93b8,#6aa3cc)}
+.ldata figcaption i.des{background:var(--track);box-shadow:inset 0 0 0 1.5px light-dark(#d8b89c,#5a4433)}
+@media (prefers-reduced-motion:reduce){.ld-bar{transition:none}}
+
+/* ---------- gráficos ---------- */
+.ctitle{font-size:17px;margin:0 0 8px}
+body[data-informe=empleo] .wf .b{background:var(--siena)}
+body[data-informe=empleo] .wf .b.neg{background:var(--prev)}
+body[data-informe=empleo] .wf .b.tot{background:var(--ink)}
+.wf.tallwf{height:320px}
+.rows .grp{font-size:13px;font-weight:700;color:var(--ink2);padding:16px 6px 4px;border-top:1px solid var(--line);margin-top:6px}
+.rows .grp:first-child{border-top:0;margin-top:0;padding-top:2px}
+.rows .row.mute .lab{color:var(--ink2)}
+.stats.three .stat .v small{font-size:15px;font-weight:600;color:var(--ink2)}
+.rows .ticks span{white-space:nowrap}
+.wfl.sm{font-size:13px}
+.rows.wide{--lab:minmax(0,24rem)}
+
+/* ---------- composición: barras que suman 100% + lista ---------- */
+.cstack{display:grid;gap:10px;margin:6px 0 18px}
+.cs-axis,.cs-row{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:12px;align-items:center}
+.cs-axis>div{position:relative;height:18px}
+.cs-axis i{position:absolute;bottom:0;transform:translateX(-50%);font-style:normal;font-size:12px;color:var(--ink2)}
+.cs-axis i:first-child{transform:none}.cs-axis i:last-child{transform:translateX(-100%)}
+.cs-axis i b{font-weight:600}
+.cs-lab{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.cs-bar{display:flex;gap:2px;height:clamp(40px,5vw,52px);border-radius:10px;overflow:hidden;background:var(--bg)}
+.cs-bar span{display:flex;align-items:center;justify-content:center;min-width:0;font-size:13px;font-weight:700;overflow:hidden;white-space:nowrap}
+.cs-bar span:hover{filter:brightness(1.08)}
+.ctab{width:100%;border-collapse:collapse;font-size:15px}
+.ctab th{font-size:13px;color:var(--ink2);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.ctab td{padding:8px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.ctab .n{text-align:right;white-space:nowrap}
+.ctab .chip{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:10px;vertical-align:-2px}
+.ctab tr.hl td{background:var(--bg2)}
+.ctab tr.grp td{font-size:13px;font-weight:700;color:var(--ink2);padding-top:16px}
+.ctab tr.tot td{font-weight:700;border-bottom:0}
+@media(max-width:600px){.cs-axis,.cs-row{grid-template-columns:3.4rem minmax(0,1fr);gap:8px}.cs-lab{font-size:12.5px}}
+@media(max-width:600px){.ctab{font-size:14px}.ctab th,.ctab td{padding:8px 6px}.ctab th:nth-child(2),.ctab td:nth-child(2),.ctab th:nth-child(5),.ctab td:nth-child(5){display:none}.ctab .chip{margin-right:7px}}
+
+/* ---------- portada del tablero: dos paneles ---------- */
+.fig.panels{height:clamp(420px,46vw,520px)}
+/* ---------- empleo por grupo: mapa + filas ---------- */
+.qbody.withmap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.qbody.withmap .qrows{max-height:640px;overflow:auto;padding-right:4px}
+.qbody .rows .row{cursor:pointer}
+.qbody .ramp span:last-child{margin-left:10px}
+@media(max-width:860px){.qbody.withmap{grid-template-columns:minmax(0,1fr)}.qbody.withmap .qrows{max-height:none}#q-map{height:480px}}
+/* ---------- mapa de calor ---------- */
+.heat .c.gap{background:transparent;color:var(--ink2);font-weight:700;font-size:14px}
+/* ---------- ocupación desplegable ---------- */
+.ctab .exp{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;display:inline-flex;gap:8px;align-items:center}
+.ctab .exp span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--bg2);font-weight:700;color:var(--siena)}
+.ctab .exp:hover{text-decoration:underline}
+.ctab tr.kid td{font-size:14px;color:var(--ink2);padding-top:5px;padding-bottom:5px;border-bottom-style:dashed}
+.ctab tr.kid td:first-child{padding-left:34px}
+.qbody.withmap .rows{--lab:minmax(0,11.5rem);--val:4.8rem}

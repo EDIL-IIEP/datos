@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panorama del empleo | EDIL Datos</title>
+<meta name="description" content="Tablero interactivo de EDIL (IIEP UBA-CONICET) sobre el mercado de trabajo en Argentina: actividad, empleo, desocupación, subocupación, horas trabajadas y composición del empleo, con datos de la EPH-INDEC.">
+<link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/edil.css">
+<link rel="stylesheet" href="empleo.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='26' height='6' rx='3' fill='%23EE6362'/%3E%3Crect x='2' y='13' width='17' height='6' rx='3' fill='%23F1A960'/%3E%3Crect x='2' y='22' width='26' height='6' rx='3' fill='%2327587A'/%3E%3C/svg%3E">
+<!-- Contador de visitas (GoatCounter): ver LEEME.md
+  <script data-goatcounter="https://EDIL.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+-->
+</head>
+<body data-informe="empleo">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-nav_inicio" viewBox="0 0 256 256"><path d="M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-nav_explorar" viewBox="0 0 256 256"><path d="M64.12,147.8a4,4,0,0,1-4,4.2H16a8,8,0,0,1-7.8-6.17,8.35,8.35,0,0,1,1.62-6.93A67.79,67.79,0,0,1,37,117.51a40,40,0,1,1,66.46-35.8,3.94,3.94,0,0,1-2.27,4.18A64.08,64.08,0,0,0,64,144C64,145.28,64,146.54,64.12,147.8Zm182-8.91A67.76,67.76,0,0,0,219,117.51a40,40,0,1,0-66.46-35.8,3.94,3.94,0,0,0,2.27,4.18A64.08,64.08,0,0,1,192,144c0,1.28,0,2.54-.12,3.8a4,4,0,0,0,4,4.2H240a8,8,0,0,0,7.8-6.17A8.33,8.33,0,0,0,246.17,138.89Zm-89,43.18a48,48,0,1,0-58.37,0A72.13,72.13,0,0,0,65.07,212,8,8,0,0,0,72,224H184a8,8,0,0,0,6.93-12A72.15,72.15,0,0,0,157.19,182.07Z"/></symbol><symbol id="i-nav_series" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM200,176a8,8,0,0,1,0,16H56a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v62.92l34.88-29.07a8,8,0,0,1,9.56-.51l43,28.69,43.41-36.18a8,8,0,0,1,10.24,12.3l-48,40a8,8,0,0,1-9.56.51l-43-28.69L64,155.75V176Z"/></symbol><symbol id="i-nav_met" viewBox="0 0 256 256"><path d="M232,48H168a32,32,0,0,0-32,32v87.73a8.17,8.17,0,0,1-7.47,8.25,8,8,0,0,1-8.53-8V80A32,32,0,0,0,88,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,23.94,7.9,7.9,0,0,0,5.12,7.55A8,8,0,0,0,136,232a24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM208,168H168.27a8.17,8.17,0,0,1-8.25-7.47,8,8,0,0,1,8-8.53h39.73a8.17,8.17,0,0,1,8.25,7.47A8,8,0,0,1,208,168Zm0-32H168.27a8.17,8.17,0,0,1-8.25-7.47,8,8,0,0,1,8-8.53h39.73a8.17,8.17,0,0,1,8.25,7.47A8,8,0,0,1,208,136Zm0-32H168.27A8.17,8.17,0,0,1,160,96.53,8,8,0,0,1,168,88h39.73A8.17,8.17,0,0,1,216,95.47,8,8,0,0,1,208,104Z"/></symbol><symbol id="i-asal" viewBox="0 0 256 256"><path d="M152,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h32A8,8,0,0,1,152,112Zm80-40V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56H80V48a24,24,0,0,1,24-24h48a24,24,0,0,1,24,24v8h40A16,16,0,0,1,232,72ZM96,56h64V48a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8Zm120,57.61V72H40v41.61A184,184,0,0,0,128,136,184,184,0,0,0,216,113.61Z"/></symbol><symbol id="i-cp" viewBox="0 0 256 256"><path d="M224,64H176V56a24,24,0,0,0-24-24H104A24,24,0,0,0,80,56v8H32A16,16,0,0,0,16,80v28a4,4,0,0,0,4,4H64V96.27A8.17,8.17,0,0,1,71.47,88,8,8,0,0,1,80,96v16h96V96.27A8.17,8.17,0,0,1,183.47,88,8,8,0,0,1,192,96v16h44a4,4,0,0,0,4-4V80A16,16,0,0,0,224,64Zm-64,0H96V56a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8Zm80,68v60a16,16,0,0,1-16,16H32a16,16,0,0,1-16-16V132a4,4,0,0,1,4-4H64v16a8,8,0,0,0,8.53,8A8.17,8.17,0,0,0,80,143.73V128h96v16a8,8,0,0,0,8.53,8,8.17,8.17,0,0,0,7.47-8.25V128h44A4,4,0,0,1,240,132Z"/></symbol><symbol id="i-patron" viewBox="0 0 256 256"><path d="M239.73,208H224V96a16,16,0,0,0-16-16H164a4,4,0,0,0-4,4V208H144V32.41a16.43,16.43,0,0,0-6.16-13,16,16,0,0,0-18.72-.69L39.12,72A16,16,0,0,0,32,85.34V208H16.27A8.18,8.18,0,0,0,8,215.47,8,8,0,0,0,16,224H240a8,8,0,0,0,8-8.53A8.18,8.18,0,0,0,239.73,208ZM76,184a8,8,0,0,1-8.53,8A8.18,8.18,0,0,1,60,183.72V168.27A8.19,8.19,0,0,1,67.47,160,8,8,0,0,1,76,168Zm0-56a8,8,0,0,1-8.53,8A8.19,8.19,0,0,1,60,127.72V112.27A8.19,8.19,0,0,1,67.47,104,8,8,0,0,1,76,112Zm40,56a8,8,0,0,1-8.53,8,8.18,8.18,0,0,1-7.47-8.26V168.27a8.19,8.19,0,0,1,7.47-8.26,8,8,0,0,1,8.53,8Zm0-56a8,8,0,0,1-8.53,8,8.19,8.19,0,0,1-7.47-8.26V112.27a8.19,8.19,0,0,1,7.47-8.26,8,8,0,0,1,8.53,8Z"/></symbol><symbol id="i-personas" viewBox="0 0 256 256"><path d="M64.12,147.8a4,4,0,0,1-4,4.2H16a8,8,0,0,1-7.8-6.17,8.35,8.35,0,0,1,1.62-6.93A67.79,67.79,0,0,1,37,117.51a40,40,0,1,1,66.46-35.8,3.94,3.94,0,0,1-2.27,4.18A64.08,64.08,0,0,0,64,144C64,145.28,64,146.54,64.12,147.8Zm182-8.91A67.76,67.76,0,0,0,219,117.51a40,40,0,1,0-66.46-35.8,3.94,3.94,0,0,0,2.27,4.18A64.08,64.08,0,0,1,192,144c0,1.28,0,2.54-.12,3.8a4,4,0,0,0,4,4.2H240a8,8,0,0,0,7.8-6.17A8.33,8.33,0,0,0,246.17,138.89Zm-89,43.18a48,48,0,1,0-58.37,0A72.13,72.13,0,0,0,65.07,212,8,8,0,0,0,72,224H184a8,8,0,0,0,6.93-12A72.15,72.15,0,0,0,157.19,182.07Z"/></symbol><symbol id="i-industria" viewBox="0 0 256 256"><path d="M232,208h-8V136c0-.05,0-.09,0-.14s0-.29,0-.43,0-.28,0-.41a.76.76,0,0,0,0-.15l-15-105.13A16.08,16.08,0,0,0,193.06,16H174.94A16.08,16.08,0,0,0,159.1,29.74l-11.56,80.91L108.8,81.6A8,8,0,0,0,96,88v32L44.8,81.6A8,8,0,0,0,32,88V208H24a8,8,0,0,0,0,16H232a8,8,0,0,0,0-16ZM108,184H80a8,8,0,0,1,0-16h28a8,8,0,0,1,0,16Zm68,0H148a8,8,0,0,1,0-16h28a8,8,0,0,1,0,16Zm-5.33-56-8.53-6.4L174.94,32h18.12l13.72,96Z"/></symbol><symbol id="i-construccion" viewBox="0 0 256 256"><path d="M152,152H104V40a16,16,0,0,1,16-16h16a16,16,0,0,1,16,16Zm72,16H32a16,16,0,0,0-16,16v8a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16v-8A16,16,0,0,0,224,168Zm0-20V136a96.44,96.44,0,0,0-50.11-84.31A4,4,0,0,0,168,55.22V152h52A4,4,0,0,0,224,148ZM36,152H88V55.22a4,4,0,0,0-5.89-3.53A96.44,96.44,0,0,0,32,136v12A4,4,0,0,0,36,152Z"/></symbol><symbol id="i-comercio" viewBox="0 0 256 256"><path d="M231.69,93.81,217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.81A7.94,7.94,0,0,0,24,96v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96A7.94,7.94,0,0,0,231.69,93.81ZM88,112a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8H88Zm64,0a24,24,0,0,1-48,0v-8h48Zm64,0a24,24,0,0,1-11.07,20.2,8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48Z"/></symbol><symbol id="i-transporte" viewBox="0 0 256 256"><path d="M255.43,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A8.13,8.13,0,0,0,255.43,117ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208ZM32,136V72H176v64Zm160,72a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm0-96V88h34.58l9.6,24Z"/></symbol><symbol id="i-financieros" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm12,152h-4v8a8,8,0,0,1-16,0v-8H104a8,8,0,0,1,0-16h36a12,12,0,0,0,0-24H116a28,28,0,0,1,0-56h4V72a8,8,0,0,1,16,0v8h16a8,8,0,0,1,0,16H116a12,12,0,0,0,0,24h24a28,28,0,0,1,0,56Z"/></symbol><symbol id="i-personales" viewBox="0 0 256 256"><path d="M230.33,141.06a24.34,24.34,0,0,0-18.61-4.77C230.5,117.33,240,98.48,240,80c0-26.47-21.29-48-47.46-48A47.58,47.58,0,0,0,156,48.75,47.58,47.58,0,0,0,119.46,32C93.29,32,72,53.53,72,80c0,11,3.24,21.69,10.06,33a31.87,31.87,0,0,0-14.75,8.4L44.69,144H16A16,16,0,0,0,0,160v40a16,16,0,0,0,16,16H120a7.93,7.93,0,0,0,1.94-.24l64-16a6.94,6.94,0,0,0,1.19-.4L226,182.82l.44-.2a24.6,24.6,0,0,0,3.93-41.56Zm-10.9,27.15-38,16.18L119,200H56V155.31l22.63-22.62A15.86,15.86,0,0,1,89.94,128H140a12,12,0,0,1,0,24H112a8,8,0,0,0,0,16h32a8.32,8.32,0,0,0,1.79-.2l67-15.41.31-.08a8.6,8.6,0,0,1,6.3,15.9Z"/></symbol><symbol id="i-domestico" viewBox="0 0 256 256"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></symbol><symbol id="i-publico" viewBox="0 0 256 256"><path d="M248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208ZM16.3,98.18a8,8,0,0,1,3.51-9l104-64a8,8,0,0,1,8.38,0l104,64A8,8,0,0,1,232,104H208v64h16a8,8,0,0,1,0,16H32a8,8,0,0,1,0-16H48V104H24A8,8,0,0,1,16.3,98.18ZM144,160a8,8,0,0,0,16,0V112a8,8,0,0,0-16,0Zm-48,0a8,8,0,0,0,16,0V112a8,8,0,0,0-16,0Z"/></symbol><symbol id="i-otros" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.13,104.13,0,0,0,128,24ZM84,140a12,12,0,1,1,12-12A12,12,0,0,1,84,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,172,140Z"/></symbol><symbol id="i-t1" viewBox="0 0 256 256"><path d="M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12c15.23-26.33,38.7-45.21,66.09-54.16a72,72,0,1,1,73.66,0c27.39,8.95,50.86,27.83,66.09,54.16A8,8,0,0,1,230.93,220Z"/></symbol><symbol id="i-t2" viewBox="0 0 256 256"><path d="M164.47,195.63a8,8,0,0,1-6.7,12.37H10.23a8,8,0,0,1-6.7-12.37,95.83,95.83,0,0,1,47.22-37.71,60,60,0,1,1,66.5,0A95.83,95.83,0,0,1,164.47,195.63Zm87.91-.15a95.87,95.87,0,0,0-47.13-37.56A60,60,0,0,0,144.7,54.59a4,4,0,0,0-1.33,6A75.83,75.83,0,0,1,147,150.53a4,4,0,0,0,1.07,5.53,112.32,112.32,0,0,1,29.85,30.83,23.92,23.92,0,0,1,3.65,16.47,4,4,0,0,0,3.95,4.64h60.3a8,8,0,0,0,7.73-5.93A8.22,8.22,0,0,0,252.38,195.48Z"/></symbol><symbol id="i-t3" viewBox="0 0 256 256"><path d="M64.12,147.8a4,4,0,0,1-4,4.2H16a8,8,0,0,1-7.8-6.17,8.35,8.35,0,0,1,1.62-6.93A67.79,67.79,0,0,1,37,117.51a40,40,0,1,1,66.46-35.8,3.94,3.94,0,0,1-2.27,4.18A64.08,64.08,0,0,0,64,144C64,145.28,64,146.54,64.12,147.8Zm182-8.91A67.76,67.76,0,0,0,219,117.51a40,40,0,1,0-66.46-35.8,3.94,3.94,0,0,0,2.27,4.18A64.08,64.08,0,0,1,192,144c0,1.28,0,2.54-.12,3.8a4,4,0,0,0,4,4.2H240a8,8,0,0,0,7.8-6.17A8.33,8.33,0,0,0,246.17,138.89Zm-89,43.18a48,48,0,1,0-58.37,0A72.13,72.13,0,0,0,65.07,212,8,8,0,0,0,72,224H184a8,8,0,0,0,6.93-12A72.15,72.15,0,0,0,157.19,182.07Z"/></symbol><symbol id="i-mujer" viewBox="0 0 256 256"><path d="M128,144a40,40,0,1,1,40-40A40,40,0,0,1,128,144ZM216,40V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V40A16,16,0,0,1,56,24H200A16,16,0,0,1,216,40ZM136,176V159.42a56,56,0,1,0-16,0V176H96a8,8,0,0,0,0,16h24v16a8,8,0,0,0,16,0V192h24a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-hombre" viewBox="0 0 256 256"><path d="M152,140a36,36,0,1,1-36-36A36,36,0,0,1,152,140ZM216,40V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V40A16,16,0,0,1,56,24H200A16,16,0,0,1,216,40ZM192,72a8,8,0,0,0-8-8H152a8,8,0,0,0,0,16h12.69l-18,18A52.08,52.08,0,1,0,158,109.35l18-18V104a8,8,0,0,0,16,0Z"/></symbol><symbol id="i-download" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40A8,8,0,0,0,168,96H136V32a8,8,0,0,0-16,0V96H88a8,8,0,0,0-5.66,13.66Z"/></symbol><symbol id="i-link" viewBox="0 0 256 256"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM144.56,173.66l-21.45,21.45a44,44,0,0,1-62.22-62.22l21.45-21.46a8,8,0,0,1,11.32,11.31L72.2,144.2a28,28,0,0,0,39.6,39.6l21.45-21.46a8,8,0,0,1,11.31,11.32Zm-34.9-16a8,8,0,0,1-11.32-11.32l48-48a8,8,0,0,1,11.32,11.32Zm85.45-34.55-21.45,21.45a8,8,0,0,1-11.32-11.31L183.8,111.8a28,28,0,0,0-39.6-39.6L122.74,93.66a8,8,0,0,1-11.31-11.32l21.46-21.45a44,44,0,0,1,62.22,62.22Z"/></symbol><symbol id="i-table" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM40,160H80v32H40Zm176,32H96V160H216v32Z"/></symbol><symbol id="i-grid" viewBox="0 0 256 256"><path d="M216,56v60a4,4,0,0,1-4,4H136V44a4,4,0,0,1,4-4h60A16,16,0,0,1,216,56ZM116,40H56A16,16,0,0,0,40,56v60a4,4,0,0,0,4,4h76V44A4,4,0,0,0,116,40Zm96,96H136v76a4,4,0,0,0,4,4h60a16,16,0,0,0,16-16V140A4,4,0,0,0,212,136ZM40,140v60a16,16,0,0,0,16,16h60a4,4,0,0,0,4-4V136H44A4,4,0,0,0,40,140Z"/></symbol><symbol id="i-rows" viewBox="0 0 256 256"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,184H64a8,8,0,0,1,0-16h8a8,8,0,0,1,0,16Zm0-48H64a8,8,0,0,1,0-16h8a8,8,0,0,1,0,16Zm0-48H64a8,8,0,0,1,0-16h8a8,8,0,0,1,0,16Zm120,96H104a8,8,0,0,1,0-16h88a8,8,0,0,1,0,16Zm0-48H104a8,8,0,0,1,0-16h88a8,8,0,0,1,0,16Zm0-48H104a8,8,0,0,1,0-16h88a8,8,0,0,1,0,16Z"/></symbol><symbol id="i-arrow" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="i-nav_horas" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm56,112H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48a8,8,0,0,1,0,16Z"/></symbol></svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="EDIL Datos, portada">
+      <svg viewBox="0 0 34 30" aria-hidden="true"><rect x="0" y="0" width="34" height="8" rx="4" fill="#EE6362"/><rect x="0" y="11" width="22" height="8" rx="4" fill="#F1A960"/><rect x="0" y="22" width="34" height="8" rx="4" fill="#27587A"/></svg>
+      <b>EDIL</b><span>Datos<br>IIEP UBA-CONICET</span>
+    </a>
+    <div class="reports" aria-label="Informes">
+      <a data-r="emp" href="index.html" aria-current="page">Empleo</a>
+      <a data-r="inf" href="../informalidad/index.html">Informalidad</a>
+      <a data-r="for" href="../formal/index.html">Empleo formal</a>
+    </div>
+  </div>
+  <nav class="sec" aria-label="Secciones">
+    <div class="wrap">
+      <a href="#inicio" data-v="inicio"><svg class="ic" aria-hidden="true"><use href="#i-nav_inicio"/></svg>Lo más nuevo</a>
+      <a href="#tasas" data-v="tasas"><svg class="ic" aria-hidden="true"><use href="#i-nav_series"/></svg>Tasas principales</a>
+      <a href="#horas" data-v="horas"><svg class="ic" aria-hidden="true"><use href="#i-nav_horas"/></svg>Horas y pluriempleo</a>
+      <a href="#grupos" data-v="grupos"><svg class="ic" aria-hidden="true"><use href="#i-nav_explorar"/></svg>Empleo por grupo</a>
+      <a href="#composicion" data-v="composicion"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Composición del empleo</a>
+      <a href="#variacion" data-v="variacion"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>Cómo cambió el empleo</a>
+      <a href="#metodologia" data-v="metodologia"><svg class="ic" aria-hidden="true"><use href="#i-nav_met"/></svg>Metodología</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<div class="iluwrap" id="ilu-banner" hidden><div class="wrap"><p class="ilubar"><span class="ilu">Datos ilustrativos</span> Este prototipo muestra valores inventados para ver cómo funciona el tablero. Se reemplazan solos cuando se procesen los microdatos.</p></div></div>
+
+<!-- ===================== INICIO ===================== -->
+<section class="view on" id="v-inicio" aria-labelledby="t-inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="kick" id="h-kick">Panorama del empleo</div>
+        <h1 id="t-inicio">&nbsp;</h1>
+        <p class="lede" id="h-lede"></p>
+        <div class="cta">
+          <a href="#tasas">Ver las tasas desde 2003</a>
+          <a href="#composicion">Composición del empleo</a>
+        </div>
+      </div>
+      <figure class="ldata" id="ldata" aria-describedby="ld-cap">
+        <div class="ld-row"><span class="ld-bar pob" style="--w:100%"><span class="ld-lab"><b id="ld-pob-v">&nbsp;</b><span id="ld-pob-l">Población</span></span></span></div>
+        <div class="ld-row"><span class="ld-track"></span><span class="ld-bar act" id="ld-act"><span class="ld-lab"><b id="ld-act-v">&nbsp;</b><span>Activa</span></span></span></div>
+        <div class="ld-row"><span class="ld-track"></span><span class="ld-bar ocu" id="ld-ocu"><span class="ld-sub" id="ld-sub"></span><span class="ld-lab"><b id="ld-ocu-v">&nbsp;</b><span>Ocupada</span></span></span></div>
+        <figcaption id="ld-cap">&nbsp;</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="stats" id="kpis"></div>
+      <p class="note" id="kpi-note"></p>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <h2>Actividad, empleo y desocupación desde 2003</h2>
+      <p class="muted" style="margin-top:8px;max-width:72ch">Arriba, actividad y empleo sobre la población total: la distancia entre las dos líneas son las personas desocupadas. Abajo, la desocupación sobre la población activa, con su propia escala. Los cortes son trimestres sin datos publicados.</p>
+      <div class="legend" id="lg-home" style="margin-top:14px"></div>
+      <div class="fig panels" id="f-home"></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2 id="wfh-t">Cómo cambió el empleo en un año</h2>
+      <p class="muted" style="margin-top:8px" id="wfh-sub"></p>
+      <div class="wf" id="f-wfh"></div><div class="wfl sm" id="f-wfhl"></div>
+      <p class="note"><a href="#variacion">Ver el detalle</a></p>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <h2>Explorá los datos</h2>
+      <div class="grid4" style="margin-top:16px">
+        <a class="card go" href="#tasas"><svg class="ic" aria-hidden="true"><use href="#i-nav_series"/></svg><h3>Tasas principales</h3><p>Actividad, empleo, desocupación y subocupación desde 2003, por población y sexo.</p></a>
+        <a class="card go" href="#horas"><svg class="ic" aria-hidden="true"><use href="#i-nav_horas"/></svg><h3>Horas y pluriempleo</h3><p>Cuántas horas se trabaja y cuántas personas tienen más de un empleo.</p></a>
+        <a class="card go" href="#grupos"><svg class="ic" aria-hidden="true"><use href="#i-nav_explorar"/></svg><h3>Empleo por grupo</h3><p>Qué proporción de cada grupo tiene trabajo, según sexo, edad, educación, región y aglomerado.</p></a>
+        <a class="card go" href="#composicion"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><h3>Composición del empleo</h3><p>Cómo se reparten las personas ocupadas: quiénes son y en qué trabajan.</p></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TASAS ===================== -->
+<section class="view" id="v-tasas" aria-labelledby="t-tasas">
+  <div class="band">
+    <div class="wrap">
+      <div class="head"><h1 id="t-tasas">Tasas principales</h1><p>Elegí una tasa y una población. Podés comparar por sexo o entre poblaciones, y acotar los años.</p></div>
+      <div class="controls">
+        <div class="ctl"><span>Tasa</span><div class="seg" id="s-tasa"></div></div>
+        <label class="ctl"><span>Población</span><select id="s-pob" class="wide"></select></label>
+        <div class="ctl"><span>Comparar</span><div class="seg" id="s-cmp"></div></div>
+        <label class="ctl"><span>Desde</span><select id="s-from"></select></label>
+        <label class="ctl"><span>Hasta</span><select id="s-to"></select></label>
+      </div>
+      <p class="insight" id="s-insight"></p>
+      <div id="s-capture" style="background:var(--bg);padding:4px 0">
+        <h3 id="s-title" class="ctitle"></h3>
+        <div class="legend" id="s-legend"></div>
+        <div class="fig tall" id="s-chart"></div>
+        <p class="note" id="s-note"></p>
+      </div>
+      <div class="tools">
+        <button class="btn" id="s-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button>
+        <button class="btn" id="s-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button>
+        <button class="btn" id="s-link" type="button"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Copiar enlace</button>
+        <span class="toast" id="s-toast" role="status"></span>
+      </div>
+      <details class="tbl"><summary>Ver los datos en una tabla</summary><div class="scroll" id="s-table"></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HORAS ===================== -->
+<section class="view" id="v-horas" aria-labelledby="t-horas">
+  <div class="band">
+    <div class="wrap">
+      <div class="head"><h1 id="t-horas">Horas y pluriempleo</h1><p>Horas trabajadas en la semana de referencia, de quienes trabajaron al menos una hora.</p></div>
+      <div class="controls">
+        <div class="ctl"><span>Sexo</span><div class="seg" id="h-sexo"></div></div>
+      </div>
+      <div class="stats" id="h-stats"></div>
+      <p class="note" id="h-snote"></p>
+      <h2 style="margin-top:clamp(28px,4vw,44px)" id="h-t2">Cuántas horas trabajan las personas ocupadas</h2>
+      <p class="insight" id="h-insight" style="margin-top:10px"></p>
+      <div id="h-capture" style="background:var(--bg);padding:4px 0">
+        <div class="cstack" id="h-stack"></div>
+        <div class="scroll"><div id="h-list"></div></div>
+        <p class="note" id="h-note"></p>
+      </div>
+      <div class="tools">
+        <button class="btn" id="h-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button>
+        <button class="btn" id="h-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button>
+        <span class="toast" id="h-toast" role="status"></span>
+      </div>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap">
+      <h2>Pluriempleo</h2>
+      <p class="muted" style="margin-top:8px;max-width:70ch">Porcentaje de las personas ocupadas que tiene más de una ocupación.</p>
+      <div class="stats" id="p-stats" style="margin-top:16px"></div>
+      <p class="note" id="p-note"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EMPLEO POR GRUPO ===================== -->
+<section class="view" id="v-grupos" aria-labelledby="t-grupos">
+  <div class="band">
+    <div class="wrap">
+      <div class="head"><h1 id="t-grupos">Tasa de empleo por grupo</h1><p>De cada 100 personas de 15 años y más de cada grupo, cuántas tienen trabajo.</p></div>
+      <div class="controls">
+        <label class="ctl"><span>Según</span><select id="q-dim"></select></label>
+        <div class="ctl"><span>Orden</span><div class="seg" id="q-ord"></div></div>
+      </div>
+      <p class="insight" id="q-insight"></p>
+      <div class="legend"><span><i class="now"></i><span class="pl-now"></span></span><span><i class="prev"></i><span class="pl-prev"></span></span></div>
+      <div id="q-capture" style="background:var(--bg);padding:4px 0">
+        <div class="qbody" id="q-body">
+          <div class="mapcol" id="q-mapcol" hidden>
+            <div class="mapfig" id="q-map" role="img" aria-label="Mapa de Argentina con un círculo por aglomerado; el color indica la tasa de empleo y el tamaño, la cantidad de personas ocupadas"></div>
+            <div class="ramp" id="q-ramp"></div>
+          </div>
+          <div class="qrows"><div class="rows" id="q-chart"></div></div>
+        </div>
+        <p class="note" id="q-note"></p>
+      </div>
+      <div class="tools">
+        <button class="btn" id="q-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button>
+        <button class="btn" id="q-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button>
+        <button class="btn" id="q-link" type="button"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Copiar enlace</button>
+        <span class="toast" id="q-toast" role="status"></span>
+      </div>
+      <details class="tbl"><summary>Ver los datos en una tabla</summary><div class="scroll" id="q-table"></div></details>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap">
+      <h2>Tasa de empleo por edad y sexo</h2>
+      <p class="muted" style="margin-top:8px;max-width:70ch">De cada 100 personas de cada edad y sexo, cuántas tienen trabajo. Cuanto más oscuro el casillero, mayor la tasa.</p>
+      <p class="insight" id="hm-insight" style="margin-top:14px"></p>
+      <div id="hm-capture" style="background:var(--bg2);padding:4px 0"><div class="heat" id="hm-grid"></div>
+      <div class="ramp" id="hm-ramp" style="margin-top:12px"></div></div>
+      <p class="note" id="hm-note"></p>
+      <div class="tools">
+        <button class="btn" id="hm-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button>
+        <button class="btn" id="hm-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button>
+        <span class="toast" id="hm-toast" role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMPOSICIÓN ===================== -->
+<section class="view" id="v-composicion" aria-labelledby="t-comp">
+  <div class="band">
+    <div class="wrap">
+      <div class="head"><h1 id="t-comp">Composición del empleo</h1><p>Cómo se reparte el total de personas ocupadas de 15 años y más. Cada barra suma 100%.</p></div>
+      <div class="controls">
+        <label class="ctl"><span>Según</span><select id="c-dim" class="wide"></select></label>
+      </div>
+      <p class="insight" id="c-insight"></p>
+      <div id="c-capture" style="background:var(--bg);padding:4px 0">
+        <h3 class="ctitle" id="c-title"></h3>
+        <div class="cstack" id="c-stack"></div>
+        <div class="scroll"><div id="c-list"></div></div>
+        <p class="note" id="c-note"></p>
+      </div>
+      <div class="tools">
+        <button class="btn" id="c-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button>
+        <button class="btn" id="c-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button>
+        <button class="btn" id="c-link" type="button"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Copiar enlace</button>
+        <span class="toast" id="c-toast" role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VARIACIÓN ===================== -->
+<section class="view" id="v-variacion" aria-labelledby="t-var">
+  <div class="band">
+    <div class="wrap">
+      <div class="head"><h1 id="t-var">Cómo cambió el empleo</h1><p>Variación interanual de las personas ocupadas, según categoría ocupacional y formalidad.</p></div>
+      <div class="controls">
+        <div class="ctl"><span>Mostrar en</span><div class="seg" id="v-uni"></div></div>
+      </div>
+      <p class="insight" id="v-insight"></p>
+      <div id="v-capture" style="background:var(--bg);padding:4px 0">
+        <h3 id="v-title" class="ctitle"></h3>
+        <div class="wf tallwf" id="v-wf"></div><div class="wfl" id="v-wfl"></div>
+        <p class="note" id="v-note"></p>
+      </div>
+      <div class="tools">
+        <button class="btn" id="v-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar datos (CSV)</button>
+        <button class="btn" id="v-png" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descargar gráfico (PNG)</button>
+        
+        <span class="toast" id="v-toast" role="status"></span>
+      </div>
+      <details class="tbl" open><summary>Ver los datos en una tabla</summary><div class="scroll" id="v-table"></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== METODOLOGÍA ===================== -->
+<section class="view" id="v-metodologia" aria-labelledby="t-met">
+  <div class="band">
+    <div class="wrap prose">
+      <div class="head"><h1 id="t-met">Metodología</h1><p>De dónde salen los datos y cómo leerlos.</p></div>
+      <h3>Fuente</h3>
+      <p>Encuesta Permanente de Hogares (EPH) del INDEC, base de personas, 31 aglomerados urbanos. Los resultados se expanden con el ponderador PONDERA. Las series empiezan en el tercer trimestre de 2003, con la EPH continua. Los trimestres que el INDEC no publicó aparecen como cortes en los gráficos.</p>
+      <h3>Tasas principales</h3>
+      <dl>
+        <dt>Actividad</dt><dd>Personas activas (ocupadas más desocupadas) sobre la población.</dd>
+        <dt>Empleo</dt><dd>Personas ocupadas sobre la población.</dd>
+        <dt>Desocupación</dt><dd>Personas desocupadas sobre la población activa.</dd>
+        <dt>Subocupación</dt><dd>Personas subocupadas sobre la población activa. Se usa la variable INTENSI del INDEC: ocupados que trabajan menos de 35 horas semanales en todas sus ocupaciones, por causas involuntarias, y que quieren y pueden trabajar más horas, busquen o no otro empleo (demandantes y no demandantes). Así, los datos coinciden con los del informe de mercado de trabajo del INDEC.</dd>
+        <dt>Poblaciones</dt><dd>La población total reproduce las tasas como las publica el INDEC. Además se muestran la población de 15 años y más, los jóvenes de 15 a 24 años y los adultos de 25 a 64 años; en cada caso la tasa se calcula dentro de ese grupo.</dd>
+        <dt>Dos momentos</dt><dd>Las tasas de la población total se actualizan cuando el INDEC publica su informe de mercado de trabajo; el resto del tablero, cuando se publican los microdatos. Por eso, durante algunas semanas, las tasas pueden mostrar un trimestre más que las demás secciones. Cada gráfico indica su trimestre.</dd>
+      </dl>
+      <h3>Horas y pluriempleo</h3>
+      <dl>
+        <dt>Horas trabajadas</dt><dd>Los tramos (menos de 15, 15 a 34, 35 a 45 y más de 45 horas) se arman con las horas del total de las ocupaciones. Horas efectivamente trabajadas en la semana de referencia en la ocupación principal (PP3E_TOT), en la secundaria (PP3F_TOT) y en el total de las ocupaciones. Solo se consideran horas positivas: quedan afuera quienes no trabajaron esa semana (por ejemplo, por vacaciones o licencia) y las respuestas sin dato. Las horas de la ocupación secundaria se calculan sobre quienes la tienen. Se muestran el promedio y la mediana (el valor que deja a la mitad de las personas por debajo).</dd>
+        <dt>Pluriempleo</dt><dd>Personas ocupadas con más de una ocupación (PP03C) sobre el total de ocupados que respondieron la pregunta.</dd>
+      </dl>
+      <h3>Empleo por grupo y composición</h3>
+      <dl>
+        <dt>Universo</dt><dd>Población y personas ocupadas de 15 años y más.</dd>
+        <dt>Tasa de empleo del grupo</dt><dd>Personas ocupadas del grupo sobre la población de 15 años y más del grupo. Responde qué proporción de cada grupo tiene trabajo.</dd>
+        <dt>Composición</dt><dd>Porcentaje del total de personas ocupadas que pertenece a cada grupo; los grupos suman 100%. Responde cómo se reparte el empleo. Por ejemplo, la tasa de empleo de las mujeres dice qué parte de las mujeres trabaja; la composición dice qué parte de quienes trabajan son mujeres.</dd>
+        <dt>Rama de actividad</dt><dd>Nueve grupos, los mismos del tablero de informalidad. Los asalariados públicos de educación y salud se cuentan en el sector público. Como el clasificador de actividades de la EPH cambió en el tiempo, la asignación de algunas actividades varía según el período.</dd>
+        <dt>Tamaño del establecimiento</dt><dd>Cantidad de personas que trabajan en el establecimiento. El servicio doméstico sin dato se asigna al tramo de hasta 5 y los asalariados públicos, al de más de 40.</dd>
+        <dt>Ocupación</dt><dd>El Clasificador Nacional de Ocupaciones (CNO) de la EPH se convierte a la Clasificación Internacional Uniforme de Ocupaciones (CIUO-08) con un conversor elaborado por EDIL. Se muestran los grandes grupos (1 dígito) y los subgrupos principales (2 dígitos). Los códigos que no se pueden asignar figuran como “Sin información”.</dd>
+      </dl>
+      <h3>Variación del empleo</h3>
+      <p>Diferencia en la cantidad de personas ocupadas entre el último trimestre con microdatos y el mismo trimestre del año anterior, separada por categoría ocupacional y formalidad. La informalidad sigue la definición del INDEC (disponible desde el cuarto trimestre de 2023): asalariados sin descuento jubilatorio, independientes de unidades productivas informales y trabajadores familiares sin remuneración, que se suman a los independientes informales. En puntos porcentuales, cada barra muestra cuánto aportó el grupo a la variación porcentual del total de ocupados; la suma de los aportes es esa variación.</p>
+      <h3>Descargar la base completa</h3>
+      <p><a href="data/empleo.csv" download id="m-csv">empleo.csv</a> contiene todos los datos del tablero en formato largo, separado por punto y coma.</p>
+      <h3>Cómo citar</h3>
+      <p class="cite" id="cite">EDIL (2027). Panorama del empleo. Tablero de datos. Instituto Interdisciplinario de Economía Política (IIEP), UBA-CONICET.</p>
+      <h3>Equipo</h3>
+      <dl><dt>Coordinación</dt><dd>Roxana Maurizio y Luis Beccaria</dd><dt>Elaboración</dt><dd>Equipo EDIL</dd></dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>EDIL</b><br>Empleo, distribución e instituciones laborales<br>IIEP UBA-CONICET</div>
+    <div><b>Seguinos</b><br><a href="https://x.com/edil_iiep">X: @edil_iiep</a><br><a href="https://www.instagram.com/edil_iiep">Instagram: @edil_iiep</a></div>
+    <div><b>Más información</b><br><a href="https://economicas.uba.ar/iiep/edil">economicas.uba.ar/iiep/edil</a></div>
+  </div>
+</footer>
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="../assets/vendor/d3.min.js"></script>
+<script src="../assets/vendor/html-to-image.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
