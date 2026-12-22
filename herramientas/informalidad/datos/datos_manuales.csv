@@ -1,4 +1,33 @@
 ﻿indicador;variable;categoria;subgrupo;periodo;valor;unidad;nota
+incidencia;categ_ocupacional;Total;;20263#;44.1;%;
+incidencia;categ_ocupacional;Asalariado;;20263#;37.3;%;
+incidencia;categ_ocupacional;Independientes;;20263#;60.2;%;
+incidencia;categ_ocupacional;Patrón;;20263#;31.1;%;
+incidencia;categ_ocupacional;Cuenta propia;;20263#;65;%;
+informales;categ_ocupacional;Total;;20263#;5942500;personas;
+informales;categ_ocupacional;Asalariado;;20263#;3553615;personas;
+ocupados;categ_ocupacional;Total;;20263#;13468500;personas;
+ocupados;categ_ocupacional;Asalariado;;20263#;9535698;personas;
+composicion_informales;categ_ocupacional;Asalariado;;20263#;59.8;%;
+composicion_informales;categ_ocupacional;Cuenta propia;;20263#;36.5;%;
+composicion_informales;categ_ocupacional;Patrón;;20263#;2.9;%;
+composicion_informales;categ_ocupacional;Trabajador familiar sin remuneración;;20263#;0.9;%;
+variacion_informales;categ_ocupacional;Total;;20263#;51500;personas;Variación interanual (#T AAAA vs #T AAAA)
+variacion_informales;categ_ocupacional;Asalariado;;20263#;-28113;personas;Variación interanual (#T AAAA vs #T AAAA)
+variacion_informales;categ_ocupacional;Independientes;;20263#;79613;personas;Variación interanual (#T AAAA vs #T AAAA)
+variacion_informales;categ_ocupacional;Patrón;;20263#;72186;personas;Variación interanual (#T AAAA vs #T AAAA)
+variacion_informales;categ_ocupacional;Cuenta propia;;20263#;7428;personas;Variación interanual (#T AAAA vs #T AAAA)
+brecha_salarial;total;Total;;20263#;35.4;%;Diferencia de ingresos entre asalariados informales y formales con iguales características observables
+brecha_salarial;total;Total;;20253#;34.7;%;Diferencia de ingresos entre asalariados informales y formales con iguales características observables
+incidencia;pais;Argentina;;20263#;44.1;%;
+incidencia;pais;Brasil;;20263#;32;%;
+incidencia;pais;Chile;;20263#;24;%;
+incidencia;pais;Colombia;;20263#;46.1;%;
+incidencia;pais;Costa Rica;;20263#;32.1;%;
+incidencia;pais;México;;20263#;48.7;%;
+incidencia;pais;Paraguay;;20263#;54.9;%;Solo ocupados no agrícolas
+incidencia;pais;Perú;;20263#;63.2;%;
+incidencia;pais;Uruguay;;20263#;21.3;%;Dato correspondiente al 2T 2026
 variacion_informales;categ_ocupacional;Total;;2026T2;348000;personas;Variación interanual (2T 2026 vs 2T 2025)
 variacion_informales;categ_ocupacional;Asalariado;;2026T2;1000;personas;Variación interanual (2T 2026 vs 2T 2025)
 incidencia;categ_ocupacional;Independientes;;2025T2;57.1;%;

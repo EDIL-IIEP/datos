@@ -5,15 +5,15 @@
 window.EDIL_CONFIG = {
   informe: {
     titulo: "Panorama del empleo informal y la pobreza laboral",
-    edicion: "informe de septiembre de 2026",
-    pdf: "https://economicas.uba.ar/iiep/wp-content/uploads/Informe-Informalidad-Sep.pdf",
+    edicion: "informe de diciembre de 2026",
+    pdf: "https://economicas.uba.ar/iiep/wp-content/uploads/InformeInformalidad-Dic.pdf",
     anio: 2026
   },
 
   // Períodos que usa cada parte del tablero (formato AAAAT#)
   periodos: {
-    general: { actual: "2026T2", anterior: "2025T2" },   // tasas generales y categoría ocupacional
-    grupos:  { actual: "2026T1", anterior: "2025T1" }    // cortes por grupo, aglomerados y pobreza
+    general: { actual: "2026T3", anterior: "2025T3" },   // tasas generales y categoría ocupacional
+    grupos:  { actual: "2026T2", anterior: "2025T2" }    // cortes por grupo, aglomerados y pobreza
   },
 
   // Cortes de la sección "Explorar por grupo", en el orden del menú.

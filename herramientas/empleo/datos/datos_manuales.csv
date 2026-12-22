@@ -1,1 +1,5 @@
 indicador;variable;categoria;subgrupo;periodo;valor;unidad;nota
+actividad;total;TOTAL;20263#;48.6;%;Informe INDEC
+empleo;total;TOTAL;20263#;44.6;%;Informe INDEC
+desocupación;total;TOTAL;20263#;8.3;%;Informe INDEC
+subocupación;total;TOTAL;20263#;11.5;%;Informe INDEC
