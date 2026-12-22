@@ -63,8 +63,8 @@ if "$DROPBOX" == "" | "$REPO" == "" {
 global TRIM_ACTUAL = 226
 
 * 1 = procesar, 0 = no
-global HACER_EMPLEO       = 1
-global HACER_INFORMALIDAD = 0
+global HACER_EMPLEO       = 0
+global HACER_INFORMALIDAD = 1
 global HACER_SERIE_LARGA  = 1   // 1 solo la primera vez o si cambia una definición (tarda: abre todas las bases desde 3T 2003)
 global ARMAR_PAGINA_EMPLEO = 1  // junta microdatos + serie larga + datos manuales y guarda empleo/data/empleo.csv
 
