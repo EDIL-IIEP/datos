@@ -38,8 +38,10 @@ program define leer_csv_pagina
     drop in 1
     rename (v1 v2 v3 v4 v5 v6 v7 v8) (indicador variable categoria subgrupo periodo valor unidad nota)
     foreach v of varlist _all {
-        replace `v' = strtrim(`v')
+        quietly replace `v' = strtrim(`v')
     }
+    * Filas vacías (por ejemplo, las ";;;;;;;" que agrega Excel al final)
+    quietly drop if indicador == "" & variable == "" & categoria == "" & periodo == ""
     gen double valor_n = real(subinstr(valor, ",", ".", .))
     drop valor
     rename valor_n valor
@@ -111,13 +113,22 @@ save `mi'
 * Datos manuales
 leer_csv_pagina "$MANUAL_EMPLEO"
 local np 0
-capture isid `claves'
-if _rc & _N > 0 {
-    di as error "- datos_manuales.csv tiene filas repetidas:"
-    duplicates list `claves'
-    local ++np
-    duplicates drop `claves', force
+* Filas repetidas: si dicen lo mismo se deja una; si tienen valores distintos, se frena
+quietly duplicates tag `claves', gen(_dup)
+quietly count if _dup > 0
+if r(N) > 0 {
+    bysort `claves' (valor): gen byte _distinto = valor[1] != valor[_N]
+    quietly count if _distinto
+    if r(N) > 0 {
+        di as error "- datos_manuales.csv tiene el mismo dato con valores distintos (dejar una sola fila de cada uno):"
+        list `claves' valor nota if _distinto, noobs clean
+        local ++np
+    }
+    else di as text "Aviso: datos_manuales.csv tenía filas repetidas con el mismo valor; se usa una sola."
+    quietly by `claves': keep if _n == 1
+    drop _distinto
 }
+drop _dup
 save `ma'
 local n_manual = _N
 
