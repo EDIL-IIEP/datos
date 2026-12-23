@@ -4143,6 +4143,7 @@ actividad;total;Total;;2026T1;48.5668;%;
 actividad;total;Hombres;;2026T2;55.0487;%;
 actividad;total;Mujeres;;2026T2;42.9657;%;
 actividad;total;Total;;2026T2;48.8535;%;
+actividad;total;Total;;2026T3;48.6;%;Informe INDEC
 activos;total;Hombres;;2025T2;7955873;personas;
 activos;total;Mujeres;;2025T2;6439106;personas;
 activos;total;Total;;2025T2;14394979;personas;
@@ -4413,6 +4414,7 @@ desocupacion;total;Total;;2026T1;7.8309;%;
 desocupacion;total;Hombres;;2026T2;7.4614;%;
 desocupacion;total;Mujeres;;2026T2;8.4414;%;
 desocupacion;total;Total;;2026T2;7.9033;%;
+desocupacion;total;Total;;2026T3;8.3;%;Informe INDEC
 desocupados;total;Hombres;;2025T2;542098;personas;
 desocupados;total;Mujeres;;2025T2;548500;personas;
 desocupados;total;Total;;2025T2;1090598;personas;
@@ -4683,6 +4685,7 @@ empleo;total;Total;;2026T1;44.7635;%;
 empleo;total;Hombres;;2026T2;50.9413;%;
 empleo;total;Mujeres;;2026T2;39.3389;%;
 empleo;total;Total;;2026T2;44.9925;%;
+empleo;total;Total;;2026T3;44.6;%;Informe INDEC
 ocupados;total;Hombres;;2025T2;7413775;personas;
 ocupados;total;Mujeres;;2025T2;5890606;personas;
 ocupados;total;Total;;2025T2;13304381;personas;
@@ -4959,6 +4962,7 @@ subocupacion;total;Total;;2026T1;11.1436;%;
 subocupacion;total;Hombres;;2026T2;9.4516;%;
 subocupacion;total;Mujeres;;2026T2;13.8865;%;
 subocupacion;total;Total;;2026T2;11.4514;%;
+subocupacion;total;Total;;2026T3;11.5;%;Informe INDEC
 subocupados;total;Hombres;;2025T2;712399;personas;
 subocupados;total;Mujeres;;2025T2;955526;personas;
 subocupados;total;Total;;2025T2;1667925;personas;
